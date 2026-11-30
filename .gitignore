@@ -1,0 +1,13 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+scratch/
+.DS_Store
+Thumbs.db
+.env
+*.key
+*.pem
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.xlsx
