@@ -1,4 +1,20 @@
 # Data Provenance
 
-| Dataset | Original Publisher | Source URL | Download Date | File Name | License / Terms | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+This document records the complete origin, download verification, version, licensing, scope, and known limitations of the raw dataset used in this project.
+
+## 1. Provenance Summary Table
+
+| Field | Recorded Value & Supporting Evidence |
+| :--- | :--- |
+| **Source and publisher** | *Tracking the Sun* Public Dataset, collected, compiled, and published by Lawrence Berkeley National Laboratory (LBNL), Electricity Markets and Policy Department, U.S. Department of Energy (DOE). |
+| **Address and date** | **Landing Page:** `https://emp.lbl.gov/tracking-the-sun` <br> **Direct Archive / File:** `LBNL_distributed_solar_dataset_public.zip` containing `TTS_LBNL_public_file_28-Jul-2026_all.csv` and `LBNL_PublicDataFile_UserGuide.pdf` <br> **Downloaded:** November 18, 2026 at 3:04 PM PST (verified in `data/raw/` on November 30, 2026). |
+| **Version** | July 28, 2026 public release (`28-Jul-2026`, covering U.S. distributed PV installations through 2025, per raw filename `TTS_LBNL_public_file_28-Jul-2026_all.csv` and User Guide timestamp `7/28/2026`). |
+| **License and citation** | **Terms of Use:** Publicly released by Lawrence Berkeley National Laboratory (a U.S. Department of Energy national laboratory) for open academic, policy, and research use without fee or authentication. <br> **Suggested Citation:** Barbose, G., Darghouth, N., et al. (2026). *Tracking the Sun: Pricing and Design Trends for Distributed Photovoltaic Systems in the United States*. Lawrence Berkeley National Laboratory. Available at `https://emp.lbl.gov/tracking-the-sun`. |
+| **How obtained** | Manual download from the LBNL *Tracking the Sun* public data portal (`emp.lbl.gov/tracking-the-sun` -> Download Public Data File -> extracted `LBNL_distributed_solar_dataset_public.zip` into `data/raw/`). Because the raw archive exceeds GitHub's 100 MiB file limit (`2,311.69 MB` CSV), raw data files remain excluded via `.gitignore` and are verified locally by `scripts/01_collect_and_provenance.R`. |
+| **File facts** | **Primary Data File:** `TTS_LBNL_public_file_28-Jul-2026_all.csv` <br> **Size:** `2,311.69 MB` (`2,367,170 KB` on disk) <br> **SHA-256 Checksum:** `66cc137a35d13c8f4a7a4f52bedf2b5ddeac5eb833bbab8a5d06f95e77491ef1` <br> **Dimensions:** `3,996,415` data rows x `94` columns <br> **Companion Guide:** `LBNL_PublicDataFile_UserGuide.pdf` (`1.19 MB` / `1,218 KB`). |
+| **What it covers** | **Unit of Observation (1 Row):** One individual grid-connected distributed solar photovoltaic (PV) system installation (`system_ID_1`). <br> **Geographic & Temporal Scope:** Full raw file covers 3,996,415 residential and non-residential PV systems across participating U.S. states; this project filters to **California (`state == "CA"`) residential (`customer_segment == "RES"`) installations from 2010 through 2025** ($n = 72,720$ rows). <br> **Collection Method:** Harmonized by LBNL from state solar incentive administrators, state energy agencies, and electric utilities (including CPUC / California DG Stats). |
+| **Known limits** | 1. **Missing-Value Sentinel Encoding:** LBNL encodes missing numeric and text values as `-1` rather than blank `NA` (e.g., `total_installed_price = -1` for many third-party-owned lease/PPA contracts where direct customer purchase price is unreported). <br> 2. **Program Coverage Bias:** Covers systems participating in state/utility incentive or interconnection reporting programs rather than 100% of unsubsidized off-grid installations. <br> 3. **Census Tract Income Vintage:** `med_inc_HH_tract` and `med_inc_HH_county` reflect American Community Survey (ACS) tract-level median household income estimates matched to installation geography rather than individual applicant tax returns. |
+
+## 2. Reproducibility Verification (`scripts/01_collect_and_provenance.R`)
+
+Running `source("scripts/01_collect_and_provenance.R")` performs read-only verification of `data/raw/TTS_LBNL_public_file_28-Jul-2026_all.csv` without modifying any raw file and confirms exact row count (`3,996,415`), column count (`94`), and SHA-256 hash match.
