@@ -23,3 +23,45 @@
 | **Q10** | Three-variable (Within Groups) | Does the battery storage cost premium (`has_battery = 1` vs `0`) hold across both small (`<= 6 kW`) and large (`> 6 kW`) systems, and across pre-NEM 3.0 (`2010–2022`) vs post-NEM 3.0 (`2023–2025`) eras? | `has_battery`, `PV_system_size_DC`, `install_year`, `price_per_watt` | Multi-group breakdown reporting `N`, median, IQR, and mean `price_per_watt` by battery status within capacity tiers and policy eras. | Faceted line/dot-and-whisker plot | I expect the battery cost premium to hold across both capacity tiers and policy eras, with a steeper per-watt premium on smaller systems (`<= 6 kW`) where battery cost spreads over fewer PV watts. | The battery premium holds in every subgroup and is steepest on small (`<= 6 kW`) systems: post-NEM 3.0 median PPW jumps by `+$1.804/W` on small systems (`$6.003` vs `$4.199/W`, `n = 84,949` vs `164,639`) versus `+$1.018/W` on large (`> 6 kW`) systems (`$4.866` vs `$3.848/W`, `n = 134,383` vs `157,227`). |
 | **Q11** | Three-variable (Time × Income Reach) | How did the share of installations and battery adoption among low-income households (`<80%` band) vs high-income households (`>120%` band) shift over time (2010–2025)? | `install_year`, `income_band`, `has_battery`, `tpo_bin` | Annual panel by `income_band` showing annual `N`, `% share of annual installations`, `% TPO`, and `% battery`. | Multi-line trajectory plot stratified by income band | I expect the installation share of low-income households (`<80%` band) to edge upward after 2018 alongside targeted equity incentives and battery adoption in `<80%` to trail the `>120%` group in early pre-subsidy years before narrowing later. | Low-income (`<80%`) share of annual installs doubled from `7.27%` (`1,150/15,811`) in 2010 to `15.41%` (`22,500/146,024`) in 2024 (`14.21%` in 2025) while `>120%` fell from `55.62%` to `39.44%`; `<80%` battery adoption trailed `>120%` through 2023 (`10.06%` vs `13.82%`) before overtaking it in 2024 (`61.91%` vs `52.24%`) and 2025 (`74.35%` vs `72.75%`). |
 | **Q12** | Missing & Unusual Values | Where are missing values concentrated (`tpo_bin`, `rel_tract_income`, `rebate_or_grant`) across installation years, and do dropping missing-income or missing-TPO rows materially shift median/mean `price_per_watt`? | `tpo_bin`, `rel_tract_income`, `rebate_or_grant`, `install_year`, `price_per_watt` | Missingness counts & rates by year, plus sensitivity comparison of `price_per_watt` (N, mean, median, IQR) on full sample vs complete-case (`!is.na(tpo_bin) & !is.na(income_band)`). | Missingness bar/heatmap by year and sensitivity comparison dot plot | I expect missingness in third-party ownership and tract income to be concentrated in earlier years (`2010–2013`), while dropping incomplete rows will not shift overall median price per watt by more than `$0.10/W`. | `tpo_bin` missingness is tiny and ends after 2017 (`<= 0.91%` per year; `0.00%` in 2018–2025), while `rel_tract_income` missingness spans `3.39%–13.87%` across years; complete-case medians stay within `$0.05/W` of full-sample medians in 2010–2024 (and differ by `$0.136/W` in 2025: `$4.748` vs `$4.612/W`, `n = 112,482` vs `130,038`). |
+
+
+
+---
+
+## Selected findings carried into Part 7
+
+Six findings from Q1 to Q13 are selected for visualization in Part 7. Each
+finding states the sub-question it comes from, the numbers behind it, and the
+figure that carries it.
+
+1. **Low-income tracts pay higher unit prices, and third-party ownership
+   costs more in every income band (Q7, Q9; fig05).** Median price per watt
+   is $4.500/W in tracts below 80% of county median income against $4.223/W
+   above 120%. Within every band, third-party-owned systems carry a higher
+   median than host-owned systems, for example $4.64/W against $4.36/W below
+   80% and $4.58/W against $4.09/W above 120%. The Q7 expectation that
+   low-income tracts would pay less is contradicted by the data.
+2. **Battery pairing surged after NEM 3.0 and median price rebounded (Q3;
+   fig03).** The battery share rose from 11.91% in 2022 to 74.77% in 2025,
+   and the median price per watt rose back to $4.612/W in 2025 after a long
+   decline from $6.74/W in 2010.
+3. **The low-income installation share doubled, and low-income battery
+   adoption overtook high-income adoption in 2024 (Q11; fig06).** Tracts
+   below 80% of county median income supplied 7.27% of installations in 2010
+   and 15.41% in 2024. In 2024 their battery pairing rate, 61.91%, passed
+   the high-income rate of 52.24% for the first time.
+4. **Unit costs fall with system size, while a battery adds a steep premium
+   (Q4, Q6; fig04).** Median price falls from $4.500/W for systems at or
+   below 4 kW to $3.613/W above 15 kW. Systems with a battery carry a median
+   premium of $0.950/W over solar-only systems, widest among small systems.
+5. **43.47% of installations exceed the $4.50/W high-cost threshold (Q1;
+   fig02).** The overall median price is $4.253/W and the distribution is
+   right-skewed, so the high-cost share that Part 8 predicts is large enough
+   to model and to matter for the budget rule.
+6. **Battery pairing is the strongest single correlate of price, which sets
+   up the multivariable models in Part 8 (Q13; fig01).** Price per watt
+   correlates with has_battery at r = 0.24, and high cost correlates with
+   has_battery at r = 0.18 and with third-party ownership at r = 0.14. No
+   single variable reaches 0.3, so Part 8 estimates joint effects rather
+   than relying on one driver. Total installed price is excluded as a
+   predictor because it is the numerator of price per watt.
