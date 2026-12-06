@@ -1,6 +1,6 @@
 # Data Codebook — Cleaned California Residential PV Dataset (2010–2025)
 
-- **Generated:** 2026-12-05 22:09:32 PST
+- **Generated:** 2026-12-05 22:21:43 PST
 - **Dataset File:** `data/processed/ca_res_solar_2010_2025_clean.rds` (and `.csv` mirror)
 - **Dimensions:** `1,870,496` rows x `23` columns
 - **Cleaning Rules Applied:** Rules `1A–8A` documented in `documentation/wrangling_log.md`.
