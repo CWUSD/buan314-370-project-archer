@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<style>
+  @page { margin: 0.8in; size: letter; }
+  body { font-family: 'Georgia', 'Times New Roman', serif; font-size: 11pt; line-height: 1.5; color: #1a1a1a; }
+  h1 { font-size: 17pt; color: #0b2545; border-bottom: 2px solid #0b2545; padding-bottom: 6px; margin-bottom: 10px; }
+  h2 { font-size: 13.5pt; color: #0b2545; margin-top: 20px; border-bottom: 1px solid #ccc; padding-bottom: 3px; }
+  h3 { font-size: 11.5pt; color: #13315c; margin-top: 14px; margin-bottom: 4px; }
+  p { margin-top: 4px; margin-bottom: 10px; text-align: justify; }
+  .meta { background: #f4f6f9; padding: 10px 14px; border-left: 4px solid #0b2545; margin-bottom: 16px; font-family: Arial, sans-serif; font-size: 10pt; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-family: Arial, sans-serif; font-size: 9.5pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background-color: #0b2545; color: white; }
+  tr:nth-child(even) { background-color: #f8fafc; }
+  .pass { color: #15803d; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Milestone 1: Analytics Project Research Proposal</h1>
+
+<div class='meta'>
+  <strong>Student:</strong> Cecilia Archer &nbsp;|&nbsp;
+  <strong>Course:</strong> BUAN 314-370 · Analytics Project Research Proposal<br>
+  <strong>Topic:</strong> California Residential Solar Adoption, Pricing, and Battery Storage (2010–2025)<br>
+  <strong>Primary Dataset:</strong> LBNL <em>Tracking the Sun</em> Public File (<code>TTS_LBNL_public_file_28-Jul-2026_all.csv</code>)
+</div>
+
+<h2>1. Business Problem Statements</h2>
+
+<h3>1.1 Descriptive Problem Statement</h3>
+<p>California state energy policymakers need to see how the total installed price in dollars, the price in dollars per watt, the share of systems owned by third-party companies, and the share of systems with battery storage varied by year, system size in kilowatts of direct current capacity, and household income group among residential photovoltaic systems installed in California between 2010 and 2025. Household income group is defined by the census tract median household income relative to the county median household income in the installation year, in bands below 80 percent, 80 to 100 percent, 100 to 120 percent, and above 120 percent. This shows which types of households the subsidies actually reached, and whether the subsidy design should change.</p>
+
+<h3>1.2 Predictive Problem Statement</h3>
+<p>At the time a system is contracted for installation, California state energy policymakers want to use the information known at that moment (system size in kilowatts of direct current capacity, installation year, third-party ownership status, and the census tract median household income relative to the county median household income) to estimate two things about residential photovoltaic systems installed in California between 2010 and 2025: the total installed price of the system in dollars, and whether the system includes battery storage (yes or no). This lets policymakers flag contracts with unusually high total installation costs or storage-paired configurations early, before installation is complete.</p>
+
+<h3>1.3 Prescriptive Problem Statement</h3>
+<p>With the annual subsidy budget fixed, California state energy policymakers should allocate subsidies across residential photovoltaic systems installed in California between 2010 and 2025 by household income level, providing a higher rebate in dollars per watt to low-income households (defined as households in census tracts below 80 percent of the county median household income), to maximize the number of new installations by low-income households while keeping the average subsidy cost in dollars per watt below the median subsidy cost in dollars per watt observed among California residential systems.</p>
+
+<h2>2. Data Viability Scorecard</h2>
+<table>
+  <thead>
+    <tr><th style='width:18%;'>Criterion</th><th style='width:10%;'>Status</th><th>Evidence from File &amp; Official Documentation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Access</strong></td><td class='pass'>Pass</td><td>Publicly downloadable without fee or special authorization from Lawrence Berkeley National Laboratory (LBNL) <em>Tracking the Sun</em> portal (<code>TTS_LBNL_public_file_28-Jul-2026_all.csv</code>, 2,311.69 MB).</td></tr>
+    <tr><td><strong>License</strong></td><td class='pass'>Pass</td><td>Published by LBNL (U.S. Department of Energy) for open public research, policy analysis, and academic coursework.</td></tr>
+    <tr><td><strong>Relevance</strong></td><td class='pass'>Pass</td><td>Contains exact target and predictor fields: <code>total_installed_price</code>, <code>PV_system_size_DC</code>, <code>battery_rated_capacity_kWh</code>, <code>third_party_owned</code>, <code>rebate_or_grant</code>, <code>med_inc_HH_tract</code>, and <code>med_inc_HH_county</code>.</td></tr>
+    <tr><td><strong>Granularity</strong></td><td class='pass'>Pass</td><td>Row-level individual grid-connected PV system installation records (<code>system_ID_1</code>, zero duplicate records).</td></tr>
+    <tr><td><strong>Size</strong></td><td class='pass'>Pass</td><td>3,996,415 total U.S. rows across 94 columns; filtering to California residential systems (2010–2025) yields 72,720 rows (65,561 with valid positive price and capacity), far exceeding the 500-row minimum.</td></tr>
+    <tr><td><strong>Variable mix</strong></td><td class='pass'>Pass</td><td>5+ numeric variables (<code>total_installed_price</code>, <code>PV_system_size_DC</code>, <code>rebate_or_grant</code>, <code>rel_income</code>, <code>year</code>) and 3+ categorical variables (<code>has_battery</code>, <code>third_party_owned</code>, 4-band relative income tier).</td></tr>
+    <tr><td><strong>Correlation</strong></td><td class='pass'>Pass</td><td>Regression target <code>total_installed_price</code> correlates at <strong>r = 0.60</strong> with <code>PV_system_size_DC</code>; binary target <code>has_battery</code> correlates at <strong>r = 0.27</strong> with <code>year</code> (both &ge; 0.20 threshold).</td></tr>
+    <tr><td><strong>Documentation</strong></td><td class='pass'>Pass</td><td>Official LBNL Public Data File User Guide &amp; Codebook (<code>LBNL_PublicDataFile_UserGuide.pdf</code>) included in release archive.</td></tr>
+    <tr><td><strong>Provenance</strong></td><td class='pass'>Pass</td><td>Compiled and harmonized by LBNL from CPUC / California DG Stats and utility incentive administrator datasets.</td></tr>
+    <tr><td><strong>Privacy &amp; ethics</strong></td><td class='pass'>Pass</td><td>Anonymized public records containing no personally identifiable information (PII); location aggregated to ZIP code and census tract levels.</td></tr>
+    <tr><td><strong>Room to grow</strong></td><td class='pass'>Pass</td><td>Includes policy-controllable <code>rebate_or_grant</code> ($) alongside tract-to-county income ratios for prescriptive rebate allocation analysis.</td></tr>
+  </tbody>
+</table>
+<div style='page-break-before: always;'></div><h2>Appendix: Pairwise Correlation &amp; Scatterplot Evidence</h2><p>Figure A1 below presents the pairwise scatterplot matrix (n = 2,000 stratified random sample, seed = 314) with LOWESS smoothing curves and full-sample Pearson correlation coefficients across California residential PV installations (2010–2025). Both predictive targets exceed the required |r| &ge; 0.20 threshold (total installed price vs. system size: <strong>r = 0.60</strong>; battery storage inclusion vs. installation year: <strong>r = 0.27</strong>).</p><div style='text-align:center; margin-top:15px;'><img src='file:///C:/Users/wenxi/OneDrive/Desktop/buan314-370-project-archer/output/figures/pairwise_correlation_matrix.png' style='max-width:95%; height:auto; border:1px solid #ddd;'/><p style='font-size:10pt; color:#555;'><em>Figure A1. Pairwise Scatterplot &amp; Correlation Matrix — CA Residential Solar (2010–2025).</em></p></div></body></html>

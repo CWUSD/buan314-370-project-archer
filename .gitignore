@@ -1,13 +1,28 @@
+# R & RStudio temporary files
 .Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+*.Rproj
+
+# Scratch folder for quick trials
 scratch/
+
+# OS clutter
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Secrets, passwords, API keys
 .env
-*.key
 *.pem
+*.key
+*secret*
+*password*
+
+# Large data files (> 50 MB) - raw & processed CSV/RDS kept off GitHub
 data/raw/*.csv
 data/raw/*.zip
-data/raw/*.xlsx
+data/raw/*.rds
+data/processed/*.csv
+data/processed/*.rds

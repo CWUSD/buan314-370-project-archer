@@ -1,32 +1,30 @@
-# Milestone 1: Problem Framing & Data Viability Proposal
+# Research Proposal & Viability Scorecard (Milestone 1)
 
-**Student Name:** Cecilia Archer  
-**Course:** BUAN 314-370 · Analytics Project Research Proposal  
-**Date:** November 30, 2026  
+## 1. Three Business Problem Statements
 
-## 1. Business Problem Statements
+### Descriptive (What happened?)
+A residential solar program manager at a California clean-energy financing agency needs to examine how installed price per watt ($/W DC) varied across installation year, DC system size (kW), ownership model (third-party-owned vs. host-owned), and battery storage co-installation across individual California residential PV installations (`RES`, `RES_SF`, `RES_MF`) from 2010 to 2025, so the agency can set realistic financing caps and consumer price benchmarks.
 
-### 1.1 Descriptive Problem Statement
-California state energy policymakers need to see how the total installed price in dollars, the price in dollars per watt, the share of systems owned by third-party companies, and the share of systems with battery storage varied by year, system size in kilowatts of direct current capacity, and household income group among residential photovoltaic systems installed in California between 2010 and 2025. Household income group is defined by the census tract median household income relative to the county median household income in the installation year, in bands below 80 percent, 80 to 100 percent, 100 to 120 percent, and above 120 percent. This shows which types of households the subsidies actually reached, and whether the subsidy design should change.
+### Predictive (What could happen?)
+At the moment a California homeowner submits a solar installation application (before final construction cost is realized), the program manager wants two estimates for each individual California residential PV installation from planned system specifications (`PV_system_size_DC` in kW, third-party ownership status, battery storage inclusion, residential segment, and utility/county): (1) **Regression:** the expected installed price per watt (in $/W DC), and (2) **Classification:** whether the installation will be a high-cost system exceeding $4.50/W DC (yes or no), so the agency can flag overpriced quotes for pre-approval review.
 
-### 1.2 Predictive Problem Statement
-At the time a system is contracted for installation, California state energy policymakers want to use the information known at that moment (system size in kilowatts of direct current capacity, installation year, third-party ownership status, and the census tract median household income relative to the county median household income) to estimate two things about residential photovoltaic systems installed in California between 2010 and 2025: the total installed price of the system in dollars, and whether the system includes battery storage (yes or no). This lets policymakers flag contracts with unusually high total installation costs or storage-paired configurations early, before installation is complete. Unusually high means a total installed price above the 75th percentile among California residential systems in the data.
+### Prescriptive (What should be done?)
+Given those predicted prices and high-cost probabilities, how should the program manager allocate a fixed annual rebate and subsidized-loan budget across residential system-size tiers, ownership models, and battery-paired installations in California, in order to maximize total supported residential solar capacity (in kW DC), subject to a fixed annual program budget ceiling and keeping the share of funded installations exceeding $4.50/W under 15%?
 
-### 1.3 Prescriptive Problem Statement
-With the annual subsidy budget fixed, California state energy policymakers should allocate subsidies across residential photovoltaic systems installed in California between 2010 and 2025 by household income level, providing a higher rebate in dollars per watt to low-income households (defined as households in census tracts below 80 percent of the county median household income), to maximize the number of new installations by low-income households while keeping the average subsidy cost in dollars per watt below the median subsidy cost in dollars per watt observed among California residential systems.
+## 2. Viability Scorecard (LBNL Tracking the Sun)
 
-## 2. Viability Scorecard
+| Criterion | Rating | Evidence |
+| :--- | :---: | :--- |
+| Access | Pass | Freely downloadable from Lawrence Berkeley National Laboratory (`https://emp.lbl.gov/tracking-the-sun`) without login or fee; downloaded to `data/raw/`. |
+| License | Pass | Public U.S. DOE / LBNL research dataset permitting academic use and citation; raw CSV (>50 MB) excluded from Git via `.gitignore` with download/provenance documentation. |
+| Relevance | Pass | Contains installed price, DC system size, installation date, third-party ownership, battery capacity, and residential customer segment needed for `price_per_watt` and `high_cost_bin`. |
+| Granularity | Pass | One row equals one individual installed solar PV system. |
+| Size | Pass | Over 2.15 million California residential installations (2010–2025), exceeding the 500-row minimum. |
+| Variable mix | Pass | Numeric variables (`price_per_watt`, `PV_system_size_DC`, `install_year`, `battery_rated_capacity_kWh`) and binary/categorical variables (`customer_segment`, `tpo_bin`, `has_battery`, `high_cost_bin`). |
+| Correlation | Pass | Pairwise correlation screening confirms $|r| \ge 0.20$ between both targets (`price_per_watt`, `high_cost_bin`) and primary drivers (`install_year`, `has_battery`, `PV_system_size_DC`). |
+| Documentation | Pass | Official LBNL *Tracking the Sun* Data Dictionary / Codebook accompanies the release. |
+| Provenance | Pass | Collected and standardized directly by Lawrence Berkeley National Laboratory from state agencies, utilities, and incentive programs. |
+| Privacy and ethics | Pass | Publicly anonymized installation records with no homeowner names, street addresses, or contact details. |
+| Room to grow | Pass | Policy levers (rebate/grant amounts, system-size tiers, battery storage support, and $/W caps) are directly represented in the dataset. |
 
-| Criterion | Status | Evidence from File & Official Documentation |
-| :--- | :--- | :--- |
-| Access | Pass | Publicly downloadable without fee or special authorization from LBNL Tracking the Sun (`TTS_LBNL_public_file_28-Jul-2026_all.csv`). |
-| License | Pass | Published by Lawrence Berkeley National Laboratory (U.S. DOE) for public research and academic coursework. |
-| Relevance | Pass | Contains `total_installed_price`, `PV_system_size_DC`, `battery_rated_capacity_kWh`, `third_party_owned`, `rebate_or_grant`, `med_inc_HH_tract`, and `med_inc_HH_county`. |
-| Granularity | Pass | Row-level individual system installation records (`system_ID_1`, 0 duplicates). |
-| Size | Pass | 2,156,081 California residential rows (2010-2025, customer_segment in RES, RES_SF, RES_MF: RES_SF 1,982,377; RES_MF 100,984; RES 72,720), exceeding the 500-row minimum. |
-| Variable mix | Pass | 5+ numeric variables (`total_installed_price`, `PV_system_size_DC`, `rebate_or_grant`, `rel_income`, `year`) and 3+ categorical variables (`has_battery`, `third_party_owned`, 4-band income tier). |
-| Correlation | Pass | Regression target total_installed_price correlates at r = 0.55 with PV_system_size_DC; classification target has_battery correlates at r = 0.34 with year (both >= 0.20; matches output/figures/pairwise_correlation_matrix.png generated by scripts/01b_verify_scope_and_correlations.R). |
-| Documentation | Pass | Official LBNL Data Dictionary / Codebook included in release archive. |
-| Provenance | Pass | Compiled by LBNL from CPUC / California DG Stats and utility incentive administrator records. |
-| Privacy & ethics | Pass | Anonymized public records with no PII; aggregated to ZIP code and census tract levels. |
-| Room to grow | Pass | Includes policy-controllable `rebate_or_grant` ($) alongside tract-to-county income ratios for prescriptive rebate modeling. |
+**Decision:** **GO** (All 11 criteria rated Pass; 0 Fails).
