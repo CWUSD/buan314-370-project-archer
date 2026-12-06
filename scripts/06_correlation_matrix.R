@@ -137,6 +137,9 @@ pair_grid <- expand.grid(Var1 = cor_vars, Var2 = cor_vars, stringsAsFactors = FA
   arrange(desc(Abs_Shift)) |>
   select(Variable_1, Variable_2, Pre_Clean_Pearson, Post_Clean_Pearson, Shift_Clean_Minus_Raw, Abs_Shift)
 
+# Shifts above 0.05 mainly come from Rule 4A and 5A removing placeholder prices and the 100 kW cap.
+write_csv(pair_grid, "output/tables/q14_correlation_pre_vs_post_cleaning.csv")
+
 write_csv(pair_grid, "output/tables/q14_correlation_pre_vs_post_cleaning.csv")
 
 cat("\n====================================================================\n")

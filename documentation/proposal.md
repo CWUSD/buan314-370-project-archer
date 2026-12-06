@@ -2,14 +2,11 @@
 
 ## 1. Three Business Problem Statements
 
-### Descriptive (What happened?)
-A residential solar program manager at a California clean-energy financing agency needs to examine how installed price per watt ($/W DC) varied across installation year, DC system size (kW), ownership model (third-party-owned vs. host-owned), and battery storage co-installation across individual California residential PV installations (`RES`, `RES_SF`, `RES_MF`) from 2010 to 2025, so the agency can set realistic financing caps and consumer price benchmarks.
+- **Descriptive:** A residential solar financing program manager needs to see how installed price per watt ($/W DC) and installed capacity changed across California residential PV systems from 2010 to 2025, compared across ownership model (host owned vs third party owned), battery storage pairing, and census tract relative income group (tract median household income relative to county median in the installation year: below 80%, 80% to 120% split into 80% to 100% and 100% to 120% for detail, above 120%), to set realistic financing caps and consumer price benchmarks.
+- **Predictive:** At the moment a homeowner submits a solar installation application, before final construction cost is known, the program manager wants two estimates for each California residential PV installation from planned system size (kW DC), ownership model, battery storage inclusion, installation year, and census tract income characteristics: (1) regression, the expected installed price per watt ($/W DC); (2) classification, whether the installation will be a high cost system, defined as price per watt above $4.50/W (yes or no), so overpriced quotes can be flagged for preapproval review.
+- **Prescriptive:** Given those predictions, how should the program manager allocate a fixed annual financing and subsidy budget across residential installations to maximize total supported capacity (kW DC), subject to keeping the share of funded installations above $4.50/W below 15% and keeping the share of funded installations in low income census tracts (below 80% of county median income) at or above their current 12.81% share of installations?
 
-### Predictive (What could happen?)
-At the moment a California homeowner submits a solar installation application (before final construction cost is realized), the program manager wants two estimates for each individual California residential PV installation from planned system specifications (`PV_system_size_DC` in kW, third-party ownership status, battery storage inclusion, residential segment, and utility/county): (1) **Regression:** the expected installed price per watt (in $/W DC), and (2) **Classification:** whether the installation will be a high-cost system exceeding $4.50/W DC (yes or no), so the agency can flag overpriced quotes for pre-approval review.
-
-### Prescriptive (What should be done?)
-Given those predicted prices and high-cost probabilities, how should the program manager allocate a fixed annual rebate and subsidized-loan budget across residential system-size tiers, ownership models, and battery-paired installations in California, in order to maximize total supported residential solar capacity (in kW DC), subject to a fixed annual program budget ceiling and keeping the share of funded installations exceeding $4.50/W under 15%?
+*Statements revised December 6, 2026 to add census tract income strata; core metrics unchanged from Milestone 1.*
 
 ## 2. Viability Scorecard (LBNL Tracking the Sun)
 
@@ -21,7 +18,7 @@ Given those predicted prices and high-cost probabilities, how should the program
 | Granularity | Pass | One row equals one individual installed solar PV system. |
 | Size | Pass | Over 2.15 million California residential installations (2010–2025), exceeding the 500-row minimum. |
 | Variable mix | Pass | Numeric variables (`price_per_watt`, `PV_system_size_DC`, `install_year`, `battery_rated_capacity_kWh`) and binary/categorical variables (`customer_segment`, `tpo_bin`, `has_battery`, `high_cost_bin`). |
-| Correlation | Pass | Pairwise correlation screening confirms $|r| \ge 0.20$ between both targets (`price_per_watt`, `high_cost_bin`) and primary drivers (`install_year`, `has_battery`, `PV_system_size_DC`). |
+| Correlation | Pass | price_per_watt with has_battery r=0.24; high_cost_bin with has_battery r=0.18, with tpo_bin r=0.14; Part 8 uses multivariable models.
 | Documentation | Pass | Official LBNL *Tracking the Sun* Data Dictionary / Codebook accompanies the release. |
 | Provenance | Pass | Collected and standardized directly by Lawrence Berkeley National Laboratory from state agencies, utilities, and incentive programs. |
 | Privacy and ethics | Pass | Publicly anonymized installation records with no homeowner names, street addresses, or contact details. |

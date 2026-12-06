@@ -1,7 +1,7 @@
 # Exploratory Data Analysis Plan (`documentation/eda_plan.md`)
 
 - **Descriptive Problem Statement:**
-  > California state energy policymakers need to see how the price in dollars per watt, the share of systems owned by third-party companies, and the share of systems with battery storage varied by year, system size in kilowatts of direct current capacity, and household income group among residential photovoltaic systems installed in California between 2010 and 2025. Household income group is defined by the ZIP code median household income relative to the county median household income in the installation year, in bands below 80 percent, 80 to 100 percent, 100 to 120 percent, and above 120 percent. This shows which types of households the subsidies actually reached, and whether the subsidy design should change.
+**Descriptive:** A residential solar financing program manager needs to see how installed price per watt ($/W DC) and installed capacity changed across California residential PV systems from 2010 to 2025, compared across ownership model (host owned vs third party owned), battery storage pairing, and census tract relative income group (tract median household income relative to county median in the installation year: below 80%, 80% to 120% split into 80% to 100% and 100% to 120% for detail, above 120%), to set realistic financing caps and consumer price benchmarks.
 - **Target Dataset:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` cleaned CA residential PV installations, 2010–2025)
 - **Codebook Reference:** `documentation/codebook.md`
 
