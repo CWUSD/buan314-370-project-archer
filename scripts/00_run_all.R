@@ -21,7 +21,8 @@ pipeline_scripts <- c(
   "scripts/05_eda_tables.R",
   "scripts/06_correlation_matrix.R",
   "scripts/07_eda_charts.R",
-  "scripts/08_models.R"
+  "scripts/08_models.R",
+  "scripts/09_export_page_data.R"
 )
 
 step_times <- numeric(length(pipeline_scripts))
