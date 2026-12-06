@@ -28,7 +28,10 @@ buan314-370-project-archer/
 └── docs/index.html        # Hand-written interactive HTML report
 ```
 
-## How to Reproduce
-1. Download the public LBNL *Tracking the Sun* dataset (`TTS_LBNL_public_file_28-Jul-2026_all.csv`) and place it in `data/raw/` (see `documentation/data_provenance.md` and `scripts/00_download_data.R`).
-2. Open `buan314-370-project-archer.Rproj` in RStudio (R >= 4.6.1 with `tidyverse`, `plotly`, `renv`, `janitor`).
-3. Run `source("scripts/00_run_all.R")` to execute all numbered scripts in order and regenerate all processed data, tables, and figures.
+## How to Reproduce This Project
+
+1. Clone this repository and open the project folder in RStudio.
+2. Manually download `TTS_LBNL_public_file_28-Jul-2026_all.csv` from the LBNL Tracking the Sun portal (see `documentation/data_provenance.md` for registration steps and MD5 checksum) and place it in `data/raw/`.
+3. Run the master script in the RStudio Console:
+   ```r
+   source("scripts/00_run_all.R")

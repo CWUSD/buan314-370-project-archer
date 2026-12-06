@@ -1,3 +1,12 @@
+## Tool & Account Readiness Check (Prompt 0.1)
+
+| Tool / Account | Status | Purpose in Project | Verification |
+| :--- | :--- | :--- | :--- |
+| R & RStudio | Ready | Data cleaning, validation, EDA, correlation, prototyping | `R` running scripts `02`–`06` cleanly |
+| Git & GitHub | Ready | Version control & public reproducible repository | Public repo `CWUSD/buan314-370-project-archer` active |
+| Overleaf (LaTeX) | Ready | Final report & slide deck compilation | Account active; synced with `output/figures/` |
+| Excel / Power Query | Ready | Independent spreadsheet verification (Prompt 6.2) | Verified Q4 (`3.613`) & Q5 (`4.710`) |
+
 # AI Prompt Log
 
 | Date | Stage | My Prompt / Action Summary | One-Line Summary of What Was Done | Files Changed |
@@ -11,4 +20,5 @@
 | 2026-12-05 | Part 6.1 | Draft 12-question exploratory analysis plan and record expectations prior to running analysis | Mapped 12 sub-questions (Q1–Q12) to the Descriptive Problem Statement, reviewed each expectation individually, and saved `documentation/eda_plan.md` before computation. | `documentation/eda_plan.md`, `documentation/prompt_log.md` |
 | 2026-12-05 | Part 6.2 | Compute 12 pure numerical summary tables (`scripts/05_eda_tables.R`) and verify in spreadsheet | Generated Q1–Q12 numerical tables with exact cell counts and `< 30` small-group flags, updated `What I Found` in `eda_plan.md`, and independently verified `q04` (`> 15 kW DC`, `n = 52,946`, `median = 3.613`) and `q05` (`Missing Ownership`, `n = 1,686`, `median = 4.710`). | `scripts/05_eda_tables.R`, `output/tables/q01_*.csv`–`q12_*.csv`, `documentation/eda_plan.md`, `documentation/prompt_log.md` |
 | 2026-12-05 | Part 6.3 | Challenge my interpretation of Q7 (`q07_income_group_vs_ppw.csv`) | Tested the initial hypothesis (TPO prevalence and smaller system sizes) against 3 alternative explanations (post-NEM 3.0 battery time-composition, TPO appraised-value reporting bias, and older-housing panel upgrade costs) and tightened descriptive wording to avoid causal claims. | `documentation/prompt_log.md` || 2026-12-05 | Part 6.4 | Build full pairwise correlation matrices (Pearson & Spearman), heatmap, and pre/post-cleaning comparison (`scripts/06_correlation_matrix.R`) | Computed 9x9 Pearson & Spearman matrices, saved `fig01_correlation_heatmap.png`, and quantified correlation shifts from raw CA residential records to the `1,870,496`-row clean dataset. | `scripts/06_correlation_matrix.R`, `output/tables/q13_*.csv`, `output/tables/q14_*.csv`, `output/figures/fig01_correlation_heatmap.png`, `documentation/prompt_log.md` | 
+| 2026-12-05 | Part 6.4 | Build full pairwise correlation matrices (Pearson & Spearman), heatmap, and pre/post-cleaning comparison (`scripts/06_correlation_matrix.R`) | Computed 9x9 Pearson & Spearman matrices, saved `fig01_correlation_heatmap.png`, and quantified correlation shifts from raw CA residential records to the `1,870,496`-row clean dataset. | `scripts/06_correlation_matrix.R`, `output/tables/q13_*.csv`, `output/tables/q14_*.csv`, `output/figures/fig01_correlation_heatmap.png`, `documentation/prompt_log.md` | 
 | 2026-12-05 | Part 6.4 | Build full pairwise correlation matrices (Pearson & Spearman), heatmap, and pre/post-cleaning comparison (`scripts/06_correlation_matrix.R`) | Computed 9x9 Pearson & Spearman matrices, saved `fig01_correlation_heatmap.png`, and quantified correlation shifts from raw CA residential records to the `1,870,496`-row clean dataset. | `scripts/06_correlation_matrix.R`, `output/tables/q13_*.csv`, `output/tables/q14_*.csv`, `output/figures/fig01_correlation_heatmap.png`, `documentation/prompt_log.md` | 
