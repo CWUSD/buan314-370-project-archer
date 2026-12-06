@@ -27,7 +27,7 @@
 
 - **Dataset:** Lawrence Berkeley National Laboratory (LBNL) *Tracking the Sun* public dataset (28-Jul-2026 release, `TTS_LBNL_public_file_28-Jul-2026_all.csv`, 3,995,665 raw records across U.S. states; 1,870,496 cleaned California residential PV records from 2010-2025).
 - **License:** Public U.S. Department of Energy / LBNL research dataset permitting academic and non-commercial analytical use with attribution.
-- **How to Obtain:** Download `TTS_LBNL_public_file_28-Jul-2026_all.csv` directly from `https://emp.lbl.gov/tracking-the-sun` (no login or fee required) and save it to `data/raw/`. The raw CSV (> 50 MB) is excluded from Git tracking via `.gitignore`; full provenance and MD5 verification details are recorded in [`documentation/data_provenance.md`](documentation/data_provenance.md).
+- **How to Obtain:** Download `TTS_LBNL_public_file_28-Jul-2026_all.csv` directly from `https://emp.lbl.gov/tracking-the-sun` (complete the short public user registration form; no fee) and save it to `data/raw/`. The raw CSV (> 50 MB) is excluded from Git tracking via `.gitignore`; full provenance and MD5 verification details are recorded in [`documentation/data_provenance.md`](documentation/data_provenance.md).
 
 ---
 
@@ -46,7 +46,6 @@
 2. Download `TTS_LBNL_public_file_28-Jul-2026_all.csv` from `https://emp.lbl.gov/tracking-the-sun` into `data/raw/`.
 3. Install the required R packages by running `install.packages(c("data.table", "ggplot2", "lubridate", "scales", "tidyverse"))` in the RStudio Console.
 4. Restart R (`Session` -> `Restart R`) and run `source("scripts/00_run_all.R")` to execute all numbered scripts in order.
-5. Inspect the regenerated processed dataset in `data/processed/`, summary and model tables in `output/tables/`, figures in `output/figures/`, and documentation logs in `documentation/`.
 
 **Expected Run Time:** ~4.7 minutes (281.3 seconds verified from a clean R session on Windows 11).
 
@@ -78,7 +77,8 @@ buan314-370-project-archer/
 
 | Order | Script | Purpose | Reads | Writes | Packages |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| 0 | `scripts/00_run_all.R` | Master pipeline running scripts `01` through `08` in isolated clean environments with timing and artifact verification | `scripts/01` through `scripts/08` | Console timing report and full artifact verification | Base R |
+| 0 | `scripts/00_run_all.R` | Master pipeline running scripts `01` through `08` in isolated clean environments with timing and artifact verification | `scripts/01`through `scripts/08` | Console timing report and full artifact verification | Base R |
+| setup | `scripts/00_setup_workspace.R` | One-time workspace scaffolding: creates folders and starter documents. Not part of reproduction | None | `.gitignore`, `CLAUDE.md`, documentation templates | Base R |
 | 1 | `scripts/01_collect_and_provenance.R` | Verify raw file integrity, record line/record counts and MD5 checksum | `data/raw/TTS_LBNL_public_file_28-Jul-2026_all.csv` | `documentation/data_provenance.md` | `tidyverse` |
 | 2 | `scripts/02_audit_raw_data.R` | Read-only quality audit of raw dataset prior to filtering or cleaning | `data/raw/TTS_LBNL_public_file_28-Jul-2026_all.csv` | `documentation/data_audit.md` | `tidyverse`, `lubridate` |
 | 3 | `scripts/03_clean_data.R` | Apply approved filtering and cleaning rules (1A-8A) to isolate 2010-2025 CA residential PV systems | `data/raw/TTS_LBNL_public_file_28-Jul-2026_all.csv` | `data/processed/ca_res_solar_2010_2025_clean.rds`, `.csv`, `documentation/wrangling_log.md` | `tidyverse` |

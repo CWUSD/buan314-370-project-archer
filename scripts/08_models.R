@@ -234,6 +234,14 @@ fmt_tab <- function(tab) {
   c("| Term | Estimate | Std. error | t | p |", "| :--- | ---: | ---: | ---: | ---: |", rows)
 }
 
+interpretation_lines <- if (file.exists("documentation/interpretation.md")) {
+  readLines("documentation/interpretation.md", warn = FALSE)
+} else {
+  c("[Write one sentence per slope for each model here, in your own words:",
+    "OLS slopes in $/W per unit; LPM slopes in percentage points of probability;",
+    "each sentence holds the other predictors fixed; association language only;",
+    "note that fit was measured on the same rows used to fit.]")
+}
 results_md <- c(
   "# Part 8 Model Results",
   "",
@@ -319,10 +327,7 @@ results_md <- c(
   "",
   "## Interpretation (mine)",
   "",
-  "[Write one sentence per slope for each model here, in your own words:",
-  "OLS slopes in $/W per unit; LPM slopes in percentage points of probability;",
-  "each sentence holds the other predictors fixed; association language only;",
-  "note that fit was measured on the same rows used to fit.]",
+  interpretation_lines,
   ""
 )
 writeLines(results_md, "documentation/model_results.md")

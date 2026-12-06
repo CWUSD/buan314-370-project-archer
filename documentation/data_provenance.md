@@ -3,7 +3,7 @@
 | Field | Details |
 | :--- | :--- |
 | **Source and publisher** | **Dataset:** *Tracking the Sun* Public Data File (2026 Release). **Publisher:** Electricity Markets and Policy Department, Lawrence Berkeley National Laboratory (LBNL), U.S. Department of Energy. |
-| **Address and date** | **Landing Page:** `https://emp.lbl.gov/tracking-the-sun` | **Recorded Timestamp:** 2026-12-06 13:14:42 PST |
+| **Address and date** | **Landing Page:** `https://emp.lbl.gov/tracking-the-sun` | **Recorded Timestamp:** 2026-12-06 14:52:33 PST |
 | **Version** | July 28, 2026 public release (`TTS_LBNL_public_file_28-Jul-2026_all.csv`), covering U.S. distributed solar PV installations through end-of-year 2025. |
 | **License and citation** | **Terms:** Publicly released by LBNL for academic and research use. **Citation:** Barbose, G., Darghouth, N., O'Shaughnessy, E., & Forrester, S. (2026). *Tracking the Sun: Pricing and Design Trends for Distributed Photovoltaic Systems in the United States*. Lawrence Berkeley National Laboratory. |
 | **How obtained** | **Manual click-through download:** Visited `https://emp.lbl.gov/tracking-the-sun` -> selected Download the Data -> completed public user registration form -> saved `TTS_LBNL_public_file_28-Jul-2026_all.csv` and Data Dictionary into `data/raw/` without opening in Excel. |

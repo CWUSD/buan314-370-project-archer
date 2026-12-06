@@ -1,6 +1,6 @@
 # Data Wrangling & Cleaning Log
 
-- **Generated:** 2026-12-06 13:16:54 PST
+- **Generated:** 2026-12-06 14:54:25 PST
 - **Source File:** `data/raw/TTS_LBNL_public_file_28-Jul-2026_all.csv` (`3,995,665` parsed US rows)
 - **Final Processed Dataset:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows x `21` columns)
 
