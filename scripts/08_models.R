@@ -151,6 +151,8 @@ plot_df <- tibble(actual = df_model$price_per_watt[plot_idx],
 fig07 <- ggplot(plot_df, aes(x = fitted, y = actual)) +
   geom_point(alpha = 0.12, size = 0.6, color = PAL_PRIMARY) +
   geom_abline(slope = 1, intercept = 0, color = PAL_ACCENT, linewidth = 0.9) +
+  coord_cartesian(xlim = c(2, 8), ylim = c(0, 15)) +
+  coord_cartesian(xlim = c(2, 8), ylim = c(0, 15)) +
   labs(title = "OLS Predictions Rise With Actual Prices but Scatter Widely",
        subtitle = sprintf("Random sample of 20,000 of %s fitted rows; R-squared = %.3f, RMSE = $%.2f/W",
                           format(n_model, big.mark = ","), ols_r2, ols_rmse),
@@ -162,6 +164,8 @@ save_solar_fig(fig07, "fig07_ols_predicted_vs_actual.png", width = 8.5, height =
 fig08 <- ggplot(plot_df, aes(x = fitted, y = residual)) +
   geom_point(alpha = 0.12, size = 0.6, color = PAL_PRIMARY) +
   geom_hline(yintercept = 0, color = PAL_ACCENT, linewidth = 0.9) +
+  coord_cartesian(xlim = c(2, 8), ylim = c(-5, 10)) +
+  coord_cartesian(xlim = c(2, 8), ylim = c(-5, 10)) +
   labs(title = "Prediction Errors Center on Zero With Wider Spread at High Prices",
        subtitle = sprintf("Residuals (actual minus predicted) for the same 20,000-row sample; RMSE = $%.2f/W", ols_rmse),
        x = "Predicted price per watt ($/W DC)", y = "Prediction error ($/W DC)",
@@ -213,6 +217,21 @@ print(scenarios)
 s1 <- scenarios[1, ]
 s1_hand <- b["(Intercept)"] + b["PV_system_size_DC"] * s1$PV_system_size_DC +
   b["income_band< 80% (Low Income)"] + b["post_nem3"] * s1$post_nem3
+b_lpm <- coef(lpm)
+s1_lpm_hand <- b_lpm["(Intercept)"] + b_lpm["PV_system_size_DC"] * s1$PV_system_size_DC +
+  b_lpm["income_band< 80% (Low Income)"] + b_lpm["post_nem3"] * s1$post_nem3
+stopifnot(abs(s1_lpm_hand - s1$predicted_prob_high_cost) < 1e-8)
+cat(sprintf("Scenario 1 LPM hand check: %.4f + (%.4f x 5) + %.4f + %.4f = %.4f (script: %.4f)\n",
+            b_lpm["(Intercept)"], b_lpm["PV_system_size_DC"],
+            b_lpm["income_band< 80% (Low Income)"], b_lpm["post_nem3"],
+            s1_lpm_hand, s1$predicted_prob_high_cost))
+b_lpm <- coef(lpm)
+s1_lpm_hand <- b_lpm["(Intercept)"] + b_lpm["PV_system_size_DC"] * s1$PV_system_size_DC +
+  b_lpm["income_band< 80% (Low Income)"] + b_lpm["post_nem3"] * s1$post_nem3
+stopifnot(abs(s1_lpm_hand - s1$predicted_prob_high_cost) < 1e-8)
+            b_lpm["(Intercept)"], b_lpm["PV_system_size_DC"],
+            b_lpm["income_band< 80% (Low Income)"], b_lpm["post_nem3"],
+            s1_lpm_hand, s1$predicted_prob_high_cost))
 cat(sprintf("Scenario 1 hand check: %.4f + (%.4f x 5) + %.4f + %.4f = %.4f (script: %.4f)\n",
             b["(Intercept)"], b["PV_system_size_DC"],
             b["income_band< 80% (Low Income)"], b["post_nem3"],
@@ -302,6 +321,11 @@ results_md <- c(
   sprintf("| %s | %.3f | %.3f | %s |", scenarios$case, scenarios$predicted_ppw,
           scenarios$predicted_prob_high_cost, ifelse(scenarios$beyond_data, "Yes", "No")),
   "",
+  sprintf("Scenario 1 LPM by hand: %.4f + (%.4f x 5) + %.4f (low-income band) + %.4f (post-NEM 3.0) = %.4f probability.",
+          b_lpm["(Intercept)"], b_lpm["PV_system_size_DC"],
+          b_lpm["income_band< 80% (Low Income)"], b_lpm["post_nem3"], s1_lpm_hand),
+          b_lpm["(Intercept)"], b_lpm["PV_system_size_DC"],
+          b_lpm["income_band< 80% (Low Income)"], b_lpm["post_nem3"], s1_lpm_hand),
   sprintf("Scenario 1 by hand: %.4f + (%.4f x 5) + %.4f (low-income band) + %.4f (post-NEM 3.0) = %.4f $/W.",
           b["(Intercept)"], b["PV_system_size_DC"],
           b["income_band< 80% (Low Income)"], b["post_nem3"], s1_hand),
