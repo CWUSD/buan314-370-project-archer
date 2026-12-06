@@ -4,7 +4,7 @@
 - **Total Raw Parsed Rows:** 3,995,665 | **Total Columns:** 94
 - **California (`state == "CA"`):** 2,257,722 rows
 - **Target Scope — CA Residential (`RES`, `RES_SF`, `RES_MF`):** 2,208,964 rows
-- **Audit Timestamp:** 2026-12-05 16:08:59 PST
+- **Audit Timestamp:** 2026-12-05 16:35:43 PST
 
 ---
 
