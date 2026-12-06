@@ -147,7 +147,7 @@ fig03 <- ggplot(q3_long, aes(x = install_year, y = val, color = series)) +
   ) +
   scale_x_continuous(breaks = seq(2010, 2025, 2)) +
   labs(
-    title    = "NEM 3.0 Triggered a 6x Surge in Battery Pairing and a Price Rebound",
+    title    = "After NEM 3.0, Battery Pairing Surged 6x and Median Price Rebounded",
     subtitle = "Battery share jumped from 11.9% (2022) to 74.8% (2025), lifting median price to $4.61/W (dashed line = 2023 NEM 3.0)",
     x        = "Installation Year",
     y        = NULL,
@@ -224,7 +224,7 @@ fig05 <- ggplot(q9_summary, aes(x = income_band, y = med_ppw, color = ownership_
   scale_y_continuous(labels = dollar_format(accuracy = 0.5), limits = c(2.8, 6.2)) +
   labs(
     title    = "Low-Income Tracts Pay Higher Unit Prices, and TPO Exceeds Host-Owned in Every Band",
-    subtitle = "Median $/W DC (points) with IQR (vertical bars) by census tract relative income and ownership model",
+    subtitle = "Median $/W DC (points) with IQR (vertical bars) by census tract relative income and ownership model; dashed line = $4.50/W high-cost threshold",
     x        = "Census Tract Median Income Relative to County Median",
     y        = "Installed Price per Watt ($/W DC)",
     caption  = SOLAR_CAPTION
@@ -236,6 +236,11 @@ save_solar_fig(fig05, "fig05_income_tpo_gap.png", width = 9.2, height = 5.5)
 # ==============================================================================
 # fig06: Low-Income Installation Share & Battery Adoption Trajectory (Q11)
 # ==============================================================================
+# Denominator matches the q11 table: ALL installations in the year, including
+# rows with missing tract income, so figure shares equal table shares.
+q11_year_totals <- df |>
+  count(install_year, name = "n_year_total")
+
 q11_annual <- df |>
   filter(!is.na(income_band)) |>
   group_by(install_year, income_band) |>
@@ -244,9 +249,9 @@ q11_annual <- df |>
     pct_batt = mean(has_battery == 1L, na.rm = TRUE) * 100,
     .groups  = "drop"
   ) |>
-  group_by(install_year) |>
-  mutate(pct_share = n_band / sum(n_band) * 100) |>
-  ungroup()
+  left_join(q11_year_totals, by = "install_year") |>
+  mutate(pct_share = n_band / n_year_total * 100) |>
+  select(-n_year_total)
 
 q11_long <- bind_rows(
   q11_annual |>

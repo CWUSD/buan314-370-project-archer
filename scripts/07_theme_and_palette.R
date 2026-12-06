@@ -46,5 +46,47 @@ save_solar_fig <- function(plot, filename, width = 9, height = 5.5, dpi = 300) {
   if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
   out_path <- file.path(out_dir, filename)
   ggsave(filename = out_path, plot = plot, width = width, height = height, dpi = dpi, bg = "white")
-  cat(sprintf("Saved figure: %s (%.1f x %.1f in, %d dpi)\n", out_path, width, height, dpi))
+  pdf_path <- sub("\\.png$", ".pdf", out_path)
+  ggsave(filename = pdf_path, plot = plot, width = width, height = height, bg = "white")
+  cat(sprintf("Saved figure: %s (+ PDF) (%.1f x %.1f in, %d dpi)\n", out_path, width, height, dpi))
 }
+
+# Prompt 7.1 verification: export the palette for the HTML report and save a
+# sample figure showing every category in its fixed color. The palette is the
+# Okabe-Ito set, designed to stay distinguishable under the common forms of
+# color-vision deficiency (deuteranopia, protanopia, tritanopia); the sample
+# figure is the visual check that each category keeps its color.
+save_palette_assets <- function() {
+  palette_list <- list(
+    primary = PAL_PRIMARY, accent = PAL_ACCENT, secondary = PAL_SECONDARY,
+    amber = PAL_AMBER, purple = PAL_PURPLE, neutral = PAL_NEUTRAL, dark = PAL_DARK,
+    ownership = as.list(PAL_OWNERSHIP), battery = as.list(PAL_BATTERY),
+    income_band = as.list(PAL_INCOME)
+  )
+  json_txt <- paste0("{\n", paste(sprintf('  "%s": %s', names(palette_list),
+                                          vapply(palette_list, function(x) if (is.list(x))
+                                            paste0("{", paste(sprintf('"%s": "%s"', names(x), unlist(x)), collapse = ", "), "}")
+                                            else sprintf('"%s"', x), character(1))), collapse = ",\n"), "\n}\n")
+  writeLines(json_txt, "output/palette.json")
+  
+  swatches <- rbind(
+    data.frame(group = "Ownership", category = names(PAL_OWNERSHIP), color = unname(PAL_OWNERSHIP)),
+    data.frame(group = "Battery", category = names(PAL_BATTERY), color = unname(PAL_BATTERY)),
+    data.frame(group = "Income band", category = names(PAL_INCOME), color = unname(PAL_INCOME))
+  )
+  swatches$category <- factor(swatches$category, levels = rev(unique(swatches$category)))
+  sample_fig <- ggplot(swatches, aes(x = 1, y = category, fill = color)) +
+    geom_tile(width = 0.6, height = 0.7) +
+    geom_text(aes(x = 1.45, label = paste0(category, "  ", color)), hjust = 0, size = 3.5) +
+    scale_fill_identity() +
+    facet_wrap(~group, ncol = 1, scales = "free_y") +
+    xlim(0.6, 3.2) +
+    labs(title = "Project Palette: One Fixed Color per Category (Okabe-Ito)",
+         subtitle = "Color-vision-deficiency-safe palette; the same category keeps its color in every figure",
+         x = NULL, y = NULL, caption = SOLAR_CAPTION) +
+    theme_solar() +
+    theme(axis.text = element_blank(), axis.line.x = element_blank(),
+          panel.grid.major.y = element_blank(), legend.position = "none")
+  save_solar_fig(sample_fig, "fig00_palette_sample.png", width = 8, height = 5)
+}
+save_palette_assets()

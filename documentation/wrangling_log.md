@@ -1,6 +1,6 @@
 # Data Wrangling & Cleaning Log
 
-- **Generated:** 2026-12-06 11:53:08 PST
+- **Generated:** 2026-12-06 13:16:54 PST
 - **Source File:** `data/raw/TTS_LBNL_public_file_28-Jul-2026_all.csv` (`3,995,665` parsed US rows)
 - **Final Processed Dataset:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows x `21` columns)
 
@@ -53,3 +53,4 @@ df_raw |>
 ### C. Column Pruning & Derived Features (Rule 7A & Rule 8A)
 - **Pruned Columns:** Dropped 17 equipment manufacturer/model/technology columns (`module_manufacturer_1..3`, `module_model_1..3`, `technology_module_1..3`, `inverter_manufacturer_1..3`, `inverter_model_1..3`, `battery_manufacturer`, `battery_model`) and non-analytical linkage IDs unrelated to the econometric specifications.
 - **Derived Features:** Added `price_per_watt`, `high_cost_bin` (`1` if `price_per_watt > 4.50`), `tpo_bin`, `has_battery`, `install_year`, and `rel_tract_income`.
+- 2026-12-06: Prompt 5.5 validation passed 10/10 checks on 1,870,496 rows (04_validate_clean_data.R). 

@@ -24,4 +24,39 @@
 | 2026-12-05 | Part 6.1–6.2 | Run Q1–Q12 numeric EDA tables and verify Q4 & Q5 in Excel Power Query | Matched Q4 (`3.613`) and Q5 (`4.710`) exactly against R outputs | `scripts/05_eda_tables.R`, `documentation/eda_plan.md`, `output/tables/q01–q12` |
 | 2026-12-05 | Part 6.3 | Challenge interpretation of Q7 (`<80%` vs `>120%` income $/W gap) | Evaluated 3 alternative explanations (time/battery mix, TPO appraised value, panel upgrades) and removed causal wording | `documentation/prompt_log.md` |
 | 2026-12-05 | Part 6.4 | Compute Pearson/Spearman correlation matrices, heatmap, and pre/post shifts | Saved `q13`/`q14` and `fig01_correlation_heatmap.png`; attributed `>0.05` shifts to Rules 4A, 5A, and 100 kW cap | `scripts/06_correlation_matrix.R`, `output/figures/fig01_correlation_heatmap.png` |
-| 2026-12-06 | Part 5.2 & 5.5 | Fix zip/battery/date/NA-column issues, add cleaning plan, and run automated assertions | Passed 8/8 automated validation checks on 1,870,496 rows (`04_validate_clean_data.R`) | `scripts/03_clean_data.R`, `scripts/04_validate_clean_data.R`, `documentation/cleaning_plan.md`, `documentation/codebook.md` |
+| 2026-12-06 | Part 5.2 & 5.5 | Fix zip/battery/date/NA-column issues, add cleaning plan, and run automated assertions | Passed 8/8 automated validation checks on 1,870,496 rows (`04_validate_clean_data.R`) | `scripts/03_clean_data.R`, `scripts/04_validate_clean_data.R`, `documentation/cleaning_plan.md`, `documentation/codebook.md` || 2026-12-06 | Run Part 4 script to compute raw file checksums, verify row counts, and complete data_provenance.md | Verified MD5 checksum (`3bedcb7b9cd2120c8656211906212055`), reconciled physical vs. parsed rows (3,995,665 parsed records), and populated all 8 provenance fields. | `scripts/01_collect_and_provenance.R`, `documentation/data_provenance.md`, `documentation/prompt_log.md` | 
+| 2026-12-06 | Run Prompt 5.1 raw data audit script without modifying or saving data | Audited 3,995,665 raw rows (2,208,964 CA residential rows) across 94 columns and saved column profile plus problem examples to `documentation/data_audit.md`. | `scripts/02_audit_raw_data.R`, `documentation/data_audit.md`, `documentation/prompt_log.md` | 
+
+## 2026-12-06 13:04:17 — Part 5.3 Data Cleaning Execution (`scripts/03_clean_data.R`)
+- **Approved Rules Applied:** 1A, 2A, 3A, 4A, 5A, 6A, 7A (with 17 hardware brand/model columns pruned), and 8A.
+- **Row Progression:** Raw US (`3,995,665`) -> CA (`2,257,722`) -> CA Res (`2,208,964`) -> 2010–2025 (`2,156,081`) -> Valid Price & Size (`1,930,299`) -> Size <= 100 kW & PPW $0.50–$25/W (`1,870,496`, 96.90% retention).
+- **Outputs Written:** `data/processed/ca_res_solar_2010_2025_clean.rds`, `data/processed/ca_res_solar_2010_2025_clean.csv`, and `documentation/wrangling_log.md`. 
+
+## 2026-12-06 13:04:38 — Part 5.4 Codebook Generation (`scripts/04_generate_codebook.R`)
+- **Input:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows x `21` columns).
+- **Output:** `documentation/codebook.md` with exact R types, missingness rates, empirical distributions, and derived variable formulas. 
+
+## 2026-12-06 13:04:49 — Part 6.2 Exploratory Numerical Tables (`scripts/05_eda_tables.R`)
+- **Input:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows).
+- **Output:** 12 numerical summary tables (`q01_outcome_ppw_distribution.csv` through `q12_missingness_sensitivity.csv`) saved in `output/tables/` with exact cell counts and `< 30` small-group flags. 
+| 2026-12-06 | Part 6.4 | Build full pairwise correlation matrices (Pearson & Spearman), heatmap, and pre/post-cleaning comparison (`scripts/06_correlation_matrix.R`) | Computed 9x9 Pearson & Spearman matrices, saved `fig01_correlation_heatmap.png`, and quantified correlation shifts from raw CA residential records to the `1,870,496`-row clean dataset. | `scripts/06_correlation_matrix.R`, `output/tables/q13_*.csv`, `output/tables/q14_*.csv`, `output/figures/fig01_correlation_heatmap.png`, `documentation/prompt_log.md` | 
+
+| 2026-12-06 | Part 7.1 | Create one project style and a fixed color per category | Okabe-Ito palette in `07_theme_and_palette.R`; category colors fixed for ownership, battery, and income band; palette exported to `output/palette.json` with sample figure `fig00_palette_sample.png` | `scripts/07_theme_and_palette.R`, `output/palette.json`, `output/figures/fig00_palette_sample.png` |
+| 2026-12-06 | Part 7.2 | Prototype six report figures tied to sub-questions | fig02 (Q1), fig03 (Q3), fig04 (Q4, Q6), fig05 (Q7, Q9), fig06 (Q11), plus fig01 heat map (Q13); finding titles, labeled axes with units, source and n captions; saved as PNG and PDF | `scripts/07_eda_charts.R`, `output/figures/fig01` to `fig06` |
+| 2026-12-06 | Part 7.5 | Plan the HTML versions and the explorer | All six figures planned; five interactive with stated reasons; explorer uses an income band selector and a threshold slider updating share above threshold, median, and n | `documentation/interactive_plan.md` |
+| 2026-12-06 | Parts 3, 5, 6, 7 fixes | Close recheck gaps: master script coverage, validation tests, Selected findings, fig06 denominator | `00_run_all.R` now runs provenance, audit, codebook, validation, EDA, correlation, and charts; validation passes 10/10 including identifier uniqueness and categorical allowed values; fig06 shares recomputed on the all-installations denominator to match the q11 table | `scripts/00_run_all.R`, `scripts/04_validate_clean_data.R`, `scripts/07_eda_charts.R`, `documentation/eda_plan.md`, `documentation/cleaning_plan.md` || 2026-12-06 | Run Part 4 script to compute raw file checksums, verify row counts, and complete data_provenance.md | Verified MD5 checksum (`3bedcb7b9cd2120c8656211906212055`), reconciled physical vs. parsed rows (3,995,665 parsed records), and populated all 8 provenance fields. | `scripts/01_collect_and_provenance.R`, `documentation/data_provenance.md`, `documentation/prompt_log.md` | 
+| 2026-12-06 | Run Prompt 5.1 raw data audit script without modifying or saving data | Audited 3,995,665 raw rows (2,208,964 CA residential rows) across 94 columns and saved column profile plus problem examples to `documentation/data_audit.md`. | `scripts/02_audit_raw_data.R`, `documentation/data_audit.md`, `documentation/prompt_log.md` | 
+
+## 2026-12-06 13:16:54 — Part 5.3 Data Cleaning Execution (`scripts/03_clean_data.R`)
+- **Approved Rules Applied:** 1A, 2A, 3A, 4A, 5A, 6A, 7A (with 17 hardware brand/model columns pruned), and 8A.
+- **Row Progression:** Raw US (`3,995,665`) -> CA (`2,257,722`) -> CA Res (`2,208,964`) -> 2010–2025 (`2,156,081`) -> Valid Price & Size (`1,930,299`) -> Size <= 100 kW & PPW $0.50–$25/W (`1,870,496`, 96.90% retention).
+- **Outputs Written:** `data/processed/ca_res_solar_2010_2025_clean.rds`, `data/processed/ca_res_solar_2010_2025_clean.csv`, and `documentation/wrangling_log.md`. 
+
+## 2026-12-06 13:17:16 — Part 5.4 Codebook Generation (`scripts/04_generate_codebook.R`)
+- **Input:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows x `21` columns).
+- **Output:** `documentation/codebook.md` with exact R types, missingness rates, empirical distributions, and derived variable formulas. 
+
+## 2026-12-06 13:17:25 — Part 6.2 Exploratory Numerical Tables (`scripts/05_eda_tables.R`)
+- **Input:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows).
+- **Output:** 12 numerical summary tables (`q01_outcome_ppw_distribution.csv` through `q12_missingness_sensitivity.csv`) saved in `output/tables/` with exact cell counts and `< 30` small-group flags. 
+| 2026-12-06 | Part 6.4 | Build full pairwise correlation matrices (Pearson & Spearman), heatmap, and pre/post-cleaning comparison (`scripts/06_correlation_matrix.R`) | Computed 9x9 Pearson & Spearman matrices, saved `fig01_correlation_heatmap.png`, and quantified correlation shifts from raw CA residential records to the `1,870,496`-row clean dataset. | `scripts/06_correlation_matrix.R`, `output/tables/q13_*.csv`, `output/tables/q14_*.csv`, `output/figures/fig01_correlation_heatmap.png`, `documentation/prompt_log.md` | 

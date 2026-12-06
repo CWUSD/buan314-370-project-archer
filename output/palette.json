@@ -1,0 +1,13 @@
+{
+  "primary": "#0072B2",
+  "accent": "#D55E00",
+  "secondary": "#009E73",
+  "amber": "#E69F00",
+  "purple": "#CC79A7",
+  "neutral": "#6B7280",
+  "dark": "#1F2937",
+  "ownership": {"Host-Owned": "#0072B2", "Third-Party Owned": "#D55E00"},
+  "battery": {"Solar-Only": "#0072B2", "With Battery": "#D55E00"},
+  "income_band": {"<80% (Low-Income)": "#D55E00", "80-100%": "#E69F00", "100-120%": "#56B4E9", ">120% (High-Income)": "#0072B2"}
+}
+
