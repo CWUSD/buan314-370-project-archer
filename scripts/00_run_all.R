@@ -6,9 +6,9 @@
 
 cat("Starting reproducible pipeline...\n\n")
 
-source("scripts/03_clean_ca_residential.R", echo = FALSE)
-# source("scripts/04_validate_clean_data.R", echo = FALSE)  # Enabled in Part 5
-source("scripts/05_eda_tables.R",           echo = FALSE)
-source("scripts/06_correlation_matrix.R",   echo = FALSE)
+source("scripts/03_clean_data.R",          echo = FALSE)
+source("scripts/04_validate_clean_data.R", echo = FALSE)
+source("scripts/05_eda_tables.R",          echo = FALSE)
+source("scripts/06_correlation_matrix.R",  echo = FALSE)
 
 cat("\nPipeline completed successfully!\n")

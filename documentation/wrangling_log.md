@@ -1,8 +1,8 @@
 # Data Wrangling & Cleaning Log
 
-- **Generated:** 2026-12-05 22:17:55 PST
+- **Generated:** 2026-12-06 11:53:08 PST
 - **Source File:** `data/raw/TTS_LBNL_public_file_28-Jul-2026_all.csv` (`3,995,665` parsed US rows)
-- **Final Processed Dataset:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows x `23` columns)
+- **Final Processed Dataset:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows x `21` columns)
 
 ## 1. Step-by-Step Row Count Audit (Approved Rules 1A–8A)
 

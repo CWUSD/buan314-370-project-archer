@@ -246,6 +246,26 @@ df_clean <- df_step6 |>
     )
   )
 
+# --- Part 5 Audit Fixes (Rules 6A, 7A, 8A) ---
+df_clean <- df_clean |>
+  mutate(
+    # 1. Strip trailing ".0" artifacts from zip_code strings (e.g., "95648.0" -> "95648") and enforce 5-digit format
+    zip_code = sub("\\.0+$", "", trimws(as.character(zip_code))),
+    zip_code = ifelse(grepl("^[0-9]{5}$", zip_code), zip_code, NA_character_),
+    
+    # 2. Cast installation_date to standard Date type (YYYY-MM-DD)
+    installation_date = as.Date(installation_date),
+    
+    # 3. Cap residential battery capacity at a plausible single-home limit (<= 100 kWh) to remove extreme outliers (e.g., 307,200 kWh)
+    battery_rated_capacity_kWh = ifelse(
+      !is.na(battery_rated_capacity_kWh) & battery_rated_capacity_kWh > 0 & battery_rated_capacity_kWh <= 100,
+      battery_rated_capacity_kWh,
+      NA_real_
+    )
+  ) |>
+  # 4. Drop 100%-missing inferred confidence columns
+  select(-any_of(c("loan_inferred_confidence", "cash_inferred_confidence")))
+
 n_final <- nrow(df_clean)
 step_log <- add_log(step_log, "8", "Rule 8A", "Create 6 derived modeling features (`price_per_watt`, `high_cost_bin`, `tpo_bin`, `has_battery`, `install_year`, `rel_tract_income`)", n_step6, n_final)
 
