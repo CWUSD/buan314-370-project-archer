@@ -151,7 +151,7 @@ plot_df <- tibble(actual = df_model$price_per_watt[plot_idx],
 fig07 <- ggplot(plot_df, aes(x = fitted, y = actual)) +
   geom_point(alpha = 0.12, size = 0.6, color = PAL_PRIMARY) +
   geom_abline(slope = 1, intercept = 0, color = PAL_ACCENT, linewidth = 0.9) +
-  labs(title = "OLS Predictions Track Actual Prices Around the 45-Degree Line",
+  labs(title = "OLS Predictions Rise With Actual Prices but Scatter Widely",
        subtitle = sprintf("Random sample of 20,000 of %s fitted rows; R-squared = %.3f, RMSE = $%.2f/W",
                           format(n_model, big.mark = ","), ols_r2, ols_rmse),
        x = "Predicted price per watt ($/W DC)", y = "Actual price per watt ($/W DC)",
