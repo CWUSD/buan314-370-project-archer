@@ -221,17 +221,6 @@ b_lpm <- coef(lpm)
 s1_lpm_hand <- b_lpm["(Intercept)"] + b_lpm["PV_system_size_DC"] * s1$PV_system_size_DC +
   b_lpm["income_band< 80% (Low Income)"] + b_lpm["post_nem3"] * s1$post_nem3
 stopifnot(abs(s1_lpm_hand - s1$predicted_prob_high_cost) < 1e-8)
-cat(sprintf("Scenario 1 LPM hand check: %.4f + (%.4f x 5) + %.4f + %.4f = %.4f (script: %.4f)\n",
-            b_lpm["(Intercept)"], b_lpm["PV_system_size_DC"],
-            b_lpm["income_band< 80% (Low Income)"], b_lpm["post_nem3"],
-            s1_lpm_hand, s1$predicted_prob_high_cost))
-b_lpm <- coef(lpm)
-s1_lpm_hand <- b_lpm["(Intercept)"] + b_lpm["PV_system_size_DC"] * s1$PV_system_size_DC +
-  b_lpm["income_band< 80% (Low Income)"] + b_lpm["post_nem3"] * s1$post_nem3
-stopifnot(abs(s1_lpm_hand - s1$predicted_prob_high_cost) < 1e-8)
-            b_lpm["(Intercept)"], b_lpm["PV_system_size_DC"],
-            b_lpm["income_band< 80% (Low Income)"], b_lpm["post_nem3"],
-            s1_lpm_hand, s1$predicted_prob_high_cost))
 cat(sprintf("Scenario 1 hand check: %.4f + (%.4f x 5) + %.4f + %.4f = %.4f (script: %.4f)\n",
             b["(Intercept)"], b["PV_system_size_DC"],
             b["income_band< 80% (Low Income)"], b["post_nem3"],
@@ -322,8 +311,6 @@ results_md <- c(
           scenarios$predicted_prob_high_cost, ifelse(scenarios$beyond_data, "Yes", "No")),
   "",
   sprintf("Scenario 1 LPM by hand: %.4f + (%.4f x 5) + %.4f (low-income band) + %.4f (post-NEM 3.0) = %.4f probability.",
-          b_lpm["(Intercept)"], b_lpm["PV_system_size_DC"],
-          b_lpm["income_band< 80% (Low Income)"], b_lpm["post_nem3"], s1_lpm_hand),
           b_lpm["(Intercept)"], b_lpm["PV_system_size_DC"],
           b_lpm["income_band< 80% (Low Income)"], b_lpm["post_nem3"], s1_lpm_hand),
   sprintf("Scenario 1 by hand: %.4f + (%.4f x 5) + %.4f (low-income band) + %.4f (post-NEM 3.0) = %.4f $/W.",

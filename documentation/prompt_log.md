@@ -68,3 +68,36 @@
 | 2026-12-06 | Part 8.4 | Create model diagnostic figures and explain sign surprises | Saved fig07 to fig09 for predicted versus actual price, residuals, and linear probability model diagnostics; third party ownership is near zero for average price in OLS but positive for high cost probability, and post NEM 3.0 is near zero in OLS and negative in the linear probability model once battery pairing is held fixed | `scripts/08_models.R`, `output/figures/fig07` to `fig09`, `documentation/model_results.md` |
 | 2026-12-06 | Part 8.5 | Check interpretation sentences against estimates | Corrected four sentences that wrongly conditioned income and era effects on battery status; all slopes stated in $/W for OLS or percentage points for the linear probability model with other predictors held fixed; sign reversals for third party ownership and post NEM 3.0 explained | `documentation/model_results.md` |
 
+| 2026-12-06 | Run Part 4 script to compute raw file checksums, verify row counts, and complete data_provenance.md | Verified MD5 checksum (`3bedcb7b9cd2120c8656211906212055`), reconciled physical vs. parsed rows (3,995,665 parsed records), and populated all 8 provenance fields. | `scripts/01_collect_and_provenance.R`, `documentation/data_provenance.md`, `documentation/prompt_log.md` | 
+| 2026-12-06 | Run Prompt 5.1 raw data audit script without modifying or saving data | Audited 3,995,665 raw rows (2,208,964 CA residential rows) across 94 columns and saved column profile plus problem examples to `documentation/data_audit.md`. | `scripts/02_audit_raw_data.R`, `documentation/data_audit.md`, `documentation/prompt_log.md` | 
+
+## 2026-12-06 14:47:25 — Part 5.3 Data Cleaning Execution (`scripts/03_clean_data.R`)
+- **Approved Rules Applied:** 1A, 2A, 3A, 4A, 5A, 6A, 7A (with 17 hardware brand/model columns pruned), and 8A.
+- **Row Progression:** Raw US (`3,995,665`) -> CA (`2,257,722`) -> CA Res (`2,208,964`) -> 2010–2025 (`2,156,081`) -> Valid Price & Size (`1,930,299`) -> Size <= 100 kW & PPW $0.50–$25/W (`1,870,496`, 96.90% retention).
+- **Outputs Written:** `data/processed/ca_res_solar_2010_2025_clean.rds`, `data/processed/ca_res_solar_2010_2025_clean.csv`, and `documentation/wrangling_log.md`. 
+
+## 2026-12-06 14:47:46 — Part 5.4 Codebook Generation (`scripts/04_generate_codebook.R`)
+- **Input:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows x `21` columns).
+- **Output:** `documentation/codebook.md` with exact R types, missingness rates, empirical distributions, and derived variable formulas. 
+
+## 2026-12-06 14:47:56 — Part 6.2 Exploratory Numerical Tables (`scripts/05_eda_tables.R`)
+- **Input:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows).
+- **Output:** 12 numerical summary tables (`q01_outcome_ppw_distribution.csv` through `q12_missingness_sensitivity.csv`) saved in `output/tables/` with exact cell counts and `< 30` small-group flags. 
+| 2026-12-06 | Part 6.4 | Build full pairwise correlation matrices (Pearson & Spearman), heatmap, and pre/post-cleaning comparison (`scripts/06_correlation_matrix.R`) | Computed 9x9 Pearson & Spearman matrices, saved `fig01_correlation_heatmap.png`, and quantified correlation shifts from raw CA residential records to the `1,870,496`-row clean dataset. | `scripts/06_correlation_matrix.R`, `output/tables/q13_*.csv`, `output/tables/q14_*.csv`, `output/figures/fig01_correlation_heatmap.png`, `documentation/prompt_log.md` | 
+| 2026-12-06 | Run Part 4 script to compute raw file checksums, verify row counts, and complete data_provenance.md | Verified MD5 checksum (`3bedcb7b9cd2120c8656211906212055`), reconciled physical vs. parsed rows (3,995,665 parsed records), and populated all 8 provenance fields. | `scripts/01_collect_and_provenance.R`, `documentation/data_provenance.md`, `documentation/prompt_log.md` | 
+| 2026-12-06 | Run Prompt 5.1 raw data audit script without modifying or saving data | Audited 3,995,665 raw rows (2,208,964 CA residential rows) across 94 columns and saved column profile plus problem examples to `documentation/data_audit.md`. | `scripts/02_audit_raw_data.R`, `documentation/data_audit.md`, `documentation/prompt_log.md` | 
+
+## 2026-12-06 14:54:25 — Part 5.3 Data Cleaning Execution (`scripts/03_clean_data.R`)
+- **Approved Rules Applied:** 1A, 2A, 3A, 4A, 5A, 6A, 7A (with 17 hardware brand/model columns pruned), and 8A.
+- **Row Progression:** Raw US (`3,995,665`) -> CA (`2,257,722`) -> CA Res (`2,208,964`) -> 2010–2025 (`2,156,081`) -> Valid Price & Size (`1,930,299`) -> Size <= 100 kW & PPW $0.50–$25/W (`1,870,496`, 96.90% retention).
+- **Outputs Written:** `data/processed/ca_res_solar_2010_2025_clean.rds`, `data/processed/ca_res_solar_2010_2025_clean.csv`, and `documentation/wrangling_log.md`. 
+
+## 2026-12-06 14:54:47 — Part 5.4 Codebook Generation (`scripts/04_generate_codebook.R`)
+- **Input:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows x `21` columns).
+- **Output:** `documentation/codebook.md` with exact R types, missingness rates, empirical distributions, and derived variable formulas. 
+
+## 2026-12-06 14:54:57 — Part 6.2 Exploratory Numerical Tables (`scripts/05_eda_tables.R`)
+- **Input:** `data/processed/ca_res_solar_2010_2025_clean.rds` (`1,870,496` rows).
+- **Output:** 12 numerical summary tables (`q01_outcome_ppw_distribution.csv` through `q12_missingness_sensitivity.csv`) saved in `output/tables/` with exact cell counts and `< 30` small-group flags. 
+| 2026-12-06 | Part 6.4 | Build full pairwise correlation matrices (Pearson & Spearman), heatmap, and pre/post-cleaning comparison (`scripts/06_correlation_matrix.R`) | Computed 9x9 Pearson & Spearman matrices, saved `fig01_correlation_heatmap.png`, and quantified correlation shifts from raw CA residential records to the `1,870,496`-row clean dataset. | `scripts/06_correlation_matrix.R`, `output/tables/q13_*.csv`, `output/tables/q14_*.csv`, `output/figures/fig01_correlation_heatmap.png`, `documentation/prompt_log.md` | 
+| 2026-12-06 | Part 9.1-9.2 | Upgrade master script, rewrite README with verified script table, and record software versions | Verified clean-session runtime (281.3s, 49 artifacts), updated `README.md`, and saved `documentation/software_versions.txt` | `scripts/00_run_all.R`, `README.md`, `documentation/software_versions.txt`, `documentation/prompt_log.md` |

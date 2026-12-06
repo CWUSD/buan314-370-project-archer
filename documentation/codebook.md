@@ -1,6 +1,6 @@
 # Data Codebook — Cleaned California Residential PV Dataset (2010–2025)
 
-- **Generated:** 2026-12-06 13:17:16 PST
+- **Generated:** 2026-12-06 14:54:47 PST
 - **Dataset File:** `data/processed/ca_res_solar_2010_2025_clean.rds` (and `.csv` mirror)
 - **Dimensions:** `1,870,496` rows x `21` columns
 - **Cleaning Rules Applied:** Rules `1A–8A` documented in `documentation/wrangling_log.md`.
@@ -30,10 +30,3 @@
 | `tpo_bin` | Predictor (X) | `integer` | 0 / 1 Integer | 0.09% | 0: 1,228,019 | 1: 640,791 (Mean: 0.343) | Derived third-party ownership binary: `1` if `third_party_owned == 1`, `0` if `0`, else `NA` (Rule 8A). |
 | `has_battery` | Predictor (X) | `integer` | 0 / 1 Integer | 0.00% | 0: 1,572,034 | 1: 298,462 (Mean: 0.160) | Derived storage indicator: `1` if `battery_rated_capacity_kWh > 0` or `kW > 0`, `0` otherwise (Rule 8A). |
 | `rel_tract_income` | Predictor (X) | `numeric` | Ratio | 7.63% | Min: 0.00 | Med: 1.22 | Mean: 1.25 | Max: 3.33 | Derived relative neighborhood income: `med_inc_HH_tract / med_inc_HH_county` (Rule 8A). |
-
-### Part 8 Modeling Derived Predictors (Created in `scripts/08_models.R`)
-
-| Variable | Type | Coding / Definition | Reference Category / Notes |
-| :--- | :--- | :--- | :--- |
-| `income_band` | Factor (4 levels) | Categorized from `rel_tract_income`: `< 80% (Low Income)` (`< 0.80`), `80% to 100%` (`0.80–1.00`), `100% to 120%` (`> 1.00–1.20`), `> 120% (High Income)` (`> 1.20`); rows with `NA` excluded from modeling (`n = 142,721`) | Reference level: `> 120% (High Income)` |
-| `post_nem3` | Binary integer (`0/1`) | `1` = `install_year >= 2023` (post-NEM 3.0 regime), `0` = `install_year < 2023` (pre-NEM 3.0 regime) | Reference level: `0` (`2010–2022`) |

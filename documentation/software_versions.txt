@@ -1,0 +1,15 @@
+# Software and Package Versions for buan314-370-project-archer
+# Recorded: 2026-12-06
+# R Version: R version 4.6.1 (2026-06-24 ucrt)
+# Platform: x86_64-w64-mingw32
+#
+# Restore Instructions (2 sentences):
+# Open R or RStudio in the repository root and run `install.packages(c("data.table", "ggplot2", "lubridate", "scales", "tidyverse"))` to install the required packages.
+# For exact version pinning, run `remotes::install_version(pkg, version = ver)` against each Package/Version row listed below.
+
+Package	Version
+data.table	1.18.6.1
+ggplot2	4.0.3
+lubridate	1.9.5
+scales	1.4.0
+tidyverse	2.0.0

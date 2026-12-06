@@ -77,25 +77,8 @@ Scenario 1 by hand: 4.7696 + (-0.0827 x 5) + 0.2423 (low-income band) + 0.0033 (
 
 ## Interpretation (mine)
 
-All slope interpretations below describe statistical associations within the 1,726,144 complete rows used to fit both models, and all fit metrics (R-squared, RMSE, and classification accuracy) were measured on those same in-sample rows rather than held-out or future applications.
+[Write one sentence per slope for each model here, in your own words:
+OLS slopes in $/W per unit; LPM slopes in percentage points of probability;
+each sentence holds the other predictors fixed; association language only;
+note that fit was measured on the same rows used to fit.]
 
-### OLS Regression Slopes (`price_per_watt`, in $/W DC)
-- **PV system size (`PV_system_size_DC` = -0.0827):** Each additional 1 kW DC of system capacity is associated with a $0.0827/W DC lower installed price per watt, holding the other predictors fixed.
-- **Battery pairing (`has_battery` = +1.4312):** Systems paired with battery storage are associated with a $1.4312/W DC higher installed price per watt than solar-only systems, holding the other predictors fixed.
-- **Third-party ownership (`tpo_bin` = -0.0767):** Third-party owned systems are associated with a $0.0767/W DC lower mean installed price per watt than host-owned systems, holding the other predictors fixed (reversing the unadjusted positive gap because TPO systems disproportionately bundle batteries and cluster in smaller or post-2023 installations).
-- **Low-income tract (`< 80%` vs `> 120%` = +0.2423):** Installations in census tracts below 80% of county median income are associated with a $0.2423/W DC higher installed price per watt than installations in tracts above 120% of county median income, holding the other predictors fixed.
-- **Lower-middle-income tract (`80% to 100%` vs `> 120%` = +0.1469):** Installations in census tracts at 80% to 100% of county median income are associated with a $0.1469/W DC higher installed price per watt than installations in tracts above 120% of county median income, holding the other predictors fixed.
-- **Upper-middle-income tract (`100% to 120%` vs `> 120%` = +0.0849):** Installations in census tracts at 100% to 120% of county median income are associated with a $0.0849/W DC higher installed price per watt than installations in tracts above 120% of county median income, holding the other predictors fixed.
-- **Post-NEM 3.0 era (`post_nem3` = +0.0033):** Installations completed in 2023 or later are associated with a $0.0033/W DC higher mean installed price per watt than pre-2023 installations, holding the other predictors fixed.
-
-### Linear Probability Model Slopes (`high_cost_bin`, in percentage points)
-- **PV system size (`PV_system_size_DC` = -0.0160):** Each additional 1 kW DC of system capacity is associated with a 1.60 percentage-point lower probability of exceeding $4.50/W DC, holding the other predictors fixed.
-- **Battery pairing (`has_battery` = +0.3235):** Systems paired with battery storage are associated with a 32.35 percentage-point higher probability of exceeding $4.50/W DC than solar-only systems, holding the other predictors fixed.
-- **Third-party ownership (`tpo_bin` = +0.1243):** Third-party owned systems are associated with a 12.43 percentage-point higher probability of exceeding $4.50/W DC than host-owned systems, holding the other predictors fixed (because TPO pricing clusters more tightly above the $4.50/W threshold even though extreme high-price outliers pull the host-owned OLS mean upward).
-- **Low-income tract (`< 80%` vs `> 120%` = +0.0669):** Installations in census tracts below 80% of county median income are associated with a 6.69 percentage-point higher probability of exceeding $4.50/W DC than installations in tracts above 120% of county median income, holding the other predictors fixed.
-- **Lower-middle-income tract (`80% to 100%` vs `> 120%` = +0.0403):** Installations in census tracts at 80% to 100% of county median income are associated with a 4.03 percentage-point higher probability of exceeding $4.50/W DC than installations in tracts above 120% of county median income, holding the other predictors fixed.
-- **Upper-middle-income tract (`100% to 120%` vs `> 120%` = +0.0212):** Installations in census tracts at 100% to 120% of county median income are associated with a 2.12 percentage-point higher probability of exceeding $4.50/W DC than installations in tracts above 120% of county median income, holding the other predictors fixed.
-- **Post-NEM 3.0 era (`post_nem3` = -0.0560):** Installations completed in 2023 or later are associated with a 5.60 percentage-point lower probability of exceeding $4.50/W DC than pre-2023 installations, holding the other predictors fixed (reversing the raw post-2023 surge because the post-NEM 3.0 jump in high-cost frequency is driven by battery pairing rather than the calendar era itself).
-
-### Out-of-Sample Generalization Reflection (Think About It)
-Because both models were evaluated on the exact same 1,726,144 rows used to estimate their coefficients, they are expected to predict next year's applications **worse** (with higher RMSE and lower classification accuracy) than their in-sample fit metrics suggest, especially if utility tariff rules, battery costs, or financing structures shift. To measure true out-of-sample predictive performance, we would need to hold back a separate test set (such as fitting on 2010-2024 and evaluating on 2025, or using k-fold cross-validation) before judging model accuracy.
