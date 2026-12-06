@@ -1,0 +1,9 @@
+Policy_Era,Capacity_Tier,Battery_Storage_Status,Total_Installations_N,Median_Price_per_Watt_USD_W,Mean_Price_per_Watt_USD_W,IQR_Price_per_Watt_USD_W,Small_Group_Flag (<30)
+Post-NEM 3.0 (2023-2025),Large (> 6 kW DC),Solar Only (0),157227,3.848,4.069,1.791,OK
+Post-NEM 3.0 (2023-2025),Large (> 6 kW DC),With Battery (1),134383,4.866,5.101,2.567,OK
+Post-NEM 3.0 (2023-2025),Small (<= 6 kW DC),Solar Only (0),164639,4.199,4.329,1.646,OK
+Post-NEM 3.0 (2023-2025),Small (<= 6 kW DC),With Battery (1),84949,6.003,6.316,2.88,OK
+Pre-NEM 3.0 (2010-2022),Large (> 6 kW DC),Solar Only (0),566189,3.959,4.023,1.68,OK
+Pre-NEM 3.0 (2010-2022),Large (> 6 kW DC),With Battery (1),52132,4.654,4.765,1.925,OK
+Pre-NEM 3.0 (2010-2022),Small (<= 6 kW DC),Solar Only (0),683979,4.44,4.55,1.397,OK
+Pre-NEM 3.0 (2010-2022),Small (<= 6 kW DC),With Battery (1),26998,5.795,6.202,2.289,OK

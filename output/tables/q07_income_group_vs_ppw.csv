@@ -1,0 +1,6 @@
+Household_Income_Group,Total_Installations_N,Share_of_Total_Pct,Mean_Price_per_Watt_USD_W,SD_Price_per_Watt_USD_W,Median_Price_per_Watt_USD_W,IQR_Price_per_Watt_USD_W,High_Cost_Over_4.50_Pct,Small_Group_Flag (<30)
+< 80% (Low Income),239651,12.81,4.691,1.943,4.5,1.729,49.98,OK
+80% to 100%,374490,20.02,4.579,1.858,4.368,1.698,46.23,OK
+100% to 120%,240670,12.87,4.516,1.816,4.259,1.621,43.83,OK
+> 120% (High Income),872890,46.67,4.369,1.718,4.223,1.735,40.45,OK
+Missing Income,142795,7.63,4.486,2.191,4.25,1.817,43.13,OK

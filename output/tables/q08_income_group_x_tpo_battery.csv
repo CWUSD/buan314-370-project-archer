@@ -1,0 +1,6 @@
+Household_Income_Group,Total_Installations_N,Share_of_Total_Pct,Valid_TPO_N,TPO_Owned_N,TPO_Share_Valid_Pct,Battery_Paired_N,Battery_Share_Pct,Small_Group_Flag (<30)
+< 80% (Low Income),239651,12.81,239295,99716,41.67,36997,15.44,OK
+80% to 100%,374490,20.02,373935,133882,35.8,58262,15.56,OK
+100% to 120%,240670,12.87,240527,77859,32.37,38540,16.01,OK
+> 120% (High Income),872890,46.67,872387,264084,30.27,124648,14.28,OK
+Missing Income,142795,7.63,142666,65250,45.74,40015,28.02,OK

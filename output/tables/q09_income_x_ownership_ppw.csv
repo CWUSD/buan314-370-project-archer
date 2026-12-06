@@ -1,0 +1,16 @@
+Household_Income_Group,Ownership_Status,Total_Installations_N,Median_Price_per_Watt_USD_W,Mean_Price_per_Watt_USD_W,IQR_Price_per_Watt_USD_W,High_Cost_Over_4.50_Pct,Small_Group_Flag (<30)
+< 80% (Low Income),Host-Owned (TPO = 0),139579,4.361,4.76,1.924,46.59,OK
+< 80% (Low Income),Missing Ownership,356,5,5.145,1.732,59.27,OK
+< 80% (Low Income),Third-Party Owned (TPO = 1),99716,4.64,4.594,1.49,54.71,OK
+80% to 100%,Host-Owned (TPO = 0),240053,4.249,4.576,1.75,41.39,OK
+80% to 100%,Missing Ownership,555,4.309,4.648,1.191,45.41,OK
+80% to 100%,Third-Party Owned (TPO = 1),133882,4.65,4.583,1.527,54.92,OK
+100% to 120%,Host-Owned (TPO = 0),162668,4.205,4.486,1.694,38.62,OK
+100% to 120%,Missing Ownership,143,4.65,4.986,1.065,52.45,OK
+100% to 120%,Third-Party Owned (TPO = 1),77859,4.64,4.579,1.529,54.69,OK
+> 120% (High Income),Host-Owned (TPO = 0),608303,4.089,4.33,1.679,34.94,OK
+> 120% (High Income),Missing Ownership,503,4.75,4.977,1.405,56.06,OK
+> 120% (High Income),Third-Party Owned (TPO = 1),264084,4.585,4.459,1.47,53.11,OK
+Missing Income,Host-Owned (TPO = 0),77416,4.217,4.644,1.852,39.29,OK
+Missing Income,Missing Ownership,129,6.035,6.275,2.351,81.4,OK
+Missing Income,Third-Party Owned (TPO = 1),65250,4.44,4.295,1.83,47.62,OK

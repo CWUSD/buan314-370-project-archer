@@ -1,0 +1,4 @@
+Ownership_Status,Total_Installations_N,Share_of_Total_Pct,Mean_Price_per_Watt_USD_W,SD_Price_per_Watt_USD_W,Median_Price_per_Watt_USD_W,IQR_Price_per_Watt_USD_W,High_Cost_Over_4.50_N,High_Cost_Over_4.50_Pct,Small_Group_Flag (<30)
+Host-Owned (TPO = 0),1228019,65.65,4.467,1.873,4.19,1.736,470173,38.29,OK
+Missing Ownership,1686,0.09,5.004,1.418,4.71,1.4,925,54.86,OK
+Third-Party Owned (TPO = 1),640791,34.26,4.504,1.75,4.59,1.472,341976,53.37,OK

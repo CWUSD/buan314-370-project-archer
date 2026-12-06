@@ -1,0 +1,2 @@
+Total_Installations_N,Valid_Price_per_Watt_N,Mean_Price_per_Watt_USD_W,SD_Price_per_Watt_USD_W,Min_Price_per_Watt_USD_W,P10_Price_per_Watt_USD_W,P25_Price_per_Watt_USD_W,Median_Price_per_Watt_USD_W,P75_Price_per_Watt_USD_W,P90_Price_per_Watt_USD_W,Max_Price_per_Watt_USD_W,IQR_Price_per_Watt_USD_W,High_Cost_Over_4.50_N,High_Cost_Over_4.50_Pct,Small_Group_Flag (<30)
+1870496,1870496,4.4802,1.8319,0.5,2.5783,3.4562,4.2534,5.12,6.3746,25,1.6638,813074,43.47,OK

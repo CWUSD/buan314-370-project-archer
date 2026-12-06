@@ -1,0 +1,37 @@
+Variable_1,Variable_2,Pre_Clean_Pearson,Post_Clean_Pearson,Shift_Clean_Minus_Raw,Abs_Shift
+Price per Watt ($/W),Total Installed Price ($),0.1605,0.4504,0.2899,0.2899
+Price per Watt ($/W),Battery Storage (0/1),-0.0366,0.2397,0.2763,0.2763
+Price per Watt ($/W),High Cost >$4.50/W (0/1),0.4174,0.6834,0.266,0.266
+Total Installed Price ($),System Size (kW DC),0.5338,0.7334,0.1996,0.1996
+Total Installed Price ($),Rebate / Grant ($),0.3761,0.2038,-0.1723,0.1723
+Installation Year,Rebate / Grant ($),-0.0627,-0.2348,-0.1721,0.1721
+Price per Watt ($/W),System Size (kW DC),0.019,-0.1495,-0.1685,0.1685
+Total Installed Price ($),Battery Storage (0/1),0.0873,0.2517,0.1644,0.1644
+Total Installed Price ($),High Cost >$4.50/W (0/1),0.1952,0.326,0.1308,0.1308
+System Size (kW DC),Battery Storage (0/1),0.0053,0.1207,0.1154,0.1154
+System Size (kW DC),Installation Year,0.0269,0.1282,0.1013,0.1013
+System Size (kW DC),Relative Income Ratio,0.0116,0.1091,0.0975,0.0975
+Installation Year,High Cost >$4.50/W (0/1),-0.0237,-0.1206,-0.0969,0.0969
+System Size (kW DC),High Cost >$4.50/W (0/1),-0.0228,-0.1184,-0.0956,0.0956
+System Size (kW DC),Third-Party Owned (0/1),-0.0126,-0.0878,-0.0752,0.0752
+System Size (kW DC),Rebate / Grant ($),0.2318,0.1601,-0.0717,0.0717
+Installation Year,Third-Party Owned (0/1),-0.0391,-0.1079,-0.0688,0.0688
+Price per Watt ($/W),Installation Year,0.0322,-0.0291,-0.0613,0.0613
+Price per Watt ($/W),Rebate / Grant ($),0.0166,0.07,0.0534,0.0534
+Rebate / Grant ($),High Cost >$4.50/W (0/1),0.0253,0.0755,0.0502,0.0502
+Total Installed Price ($),Relative Income Ratio,0.0014,0.0496,0.0482,0.0482
+Total Installed Price ($),Third-Party Owned (0/1),-0.0144,-0.0618,-0.0474,0.0474
+Price per Watt ($/W),Relative Income Ratio,-0.0306,-0.073,-0.0424,0.0424
+Rebate / Grant ($),Battery Storage (0/1),-0.0222,-0.0603,-0.0381,0.0381
+Installation Year,Relative Income Ratio,-0.1444,-0.1067,0.0377,0.0377
+Battery Storage (0/1),High Cost >$4.50/W (0/1),0.146,0.1827,0.0367,0.0367
+Price per Watt ($/W),Third-Party Owned (0/1),0.045,0.0095,-0.0355,0.0355
+Rebate / Grant ($),Third-Party Owned (0/1),0.0247,0.0575,0.0328,0.0328
+Installation Year,Battery Storage (0/1),0.4411,0.4168,-0.0243,0.0243
+Relative Income Ratio,Rebate / Grant ($),0.0059,0.0283,0.0224,0.0224
+Relative Income Ratio,High Cost >$4.50/W (0/1),-0.0515,-0.0718,-0.0203,0.0203
+Relative Income Ratio,Battery Storage (0/1),-0.0551,-0.0354,0.0197,0.0197
+Third-Party Owned (0/1),Battery Storage (0/1),0.0501,0.0592,0.0091,0.0091
+Relative Income Ratio,Third-Party Owned (0/1),-0.0608,-0.0698,-0.009,0.009
+Total Installed Price ($),Installation Year,0.0983,0.1043,0.006,0.006
+Third-Party Owned (0/1),High Cost >$4.50/W (0/1),0.1494,0.1444,-0.005,0.005

@@ -1,0 +1,13 @@
+Driver_Variable_Label,Category_or_Metric,Valid_N,Share_of_Total_Pct,Mean,SD,Median,IQR,Small_Group_Flag (<30)
+PV System Size (kW DC),Continuous Distribution,1870496,100,6.729,3.922,5.94,4.104,OK
+Relative Tract-to-County Income Ratio,Continuous Distribution,1727701,92.37,1.253,0.431,1.222,0.583,OK
+Third-Party Ownership (tpo_bin),Host-Owned (TPO = 0),1228019,65.65,NA,NA,NA,NA,OK
+Third-Party Ownership (tpo_bin),Missing Ownership,1686,0.09,NA,NA,NA,NA,OK
+Third-Party Ownership (tpo_bin),Third-Party Owned (TPO = 1),640791,34.26,NA,NA,NA,NA,OK
+Paired Battery Storage (has_battery),Solar Only (0),1572034,84.04,NA,NA,NA,NA,OK
+Paired Battery Storage (has_battery),With Battery (1),298462,15.96,NA,NA,NA,NA,OK
+Household Income Group (income_band),< 80% (Low Income),239651,12.81,NA,NA,NA,NA,OK
+Household Income Group (income_band),80% to 100%,374490,20.02,NA,NA,NA,NA,OK
+Household Income Group (income_band),100% to 120%,240670,12.87,NA,NA,NA,NA,OK
+Household Income Group (income_band),> 120% (High Income),872890,46.67,NA,NA,NA,NA,OK
+Household Income Group (income_band),Missing Income,142795,7.63,NA,NA,NA,NA,OK
