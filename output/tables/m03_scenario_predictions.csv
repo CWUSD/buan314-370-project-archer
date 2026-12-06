@@ -1,0 +1,4 @@
+case,PV_system_size_DC,has_battery,tpo_bin,income_band,post_nem3,predicted_ppw,predicted_prob_high_cost,beyond_data
+"Low-income, 5 kW, solar-only, host-owned, 2025",5,0,0,< 80% (Low Income),1,4.601455702152773,0.37902062494100186,FALSE
+"Low-income, 5 kW, with battery, third-party owned, 2025",5,1,1,< 80% (Low Income),1,5.955914506999155,0.8268561898296409,FALSE
+"High-income, 10 kW, solar-only, host-owned, 2025",10,0,0,> 120% (High Income),1,3.94546819514142,0.23200746305620654,FALSE

@@ -14,5 +14,6 @@ source("scripts/04_validate_clean_data.R",    echo = FALSE)
 source("scripts/05_eda_tables.R",             echo = FALSE)
 source("scripts/06_correlation_matrix.R",     echo = FALSE)
 source("scripts/07_eda_charts.R",             echo = FALSE)
+source("scripts/08_models.R",                 echo = FALSE)
 
 cat("\nPipeline completed successfully!\n")
