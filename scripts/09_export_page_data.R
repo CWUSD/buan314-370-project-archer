@@ -45,7 +45,7 @@ band_n <- sapply(bands, function(b) sum(df$income_band == b, na.rm = TRUE))
 model_df <- df |>
   filter(!is.na(tpo_bin), !is.na(rel_tract_income)) |>
   mutate(income_band = droplevels(factor(income_band,
-                                         levels = c("> 120% (High Income)", "< 80% (Low Income)", "80% to 100%", "100% to 120%"))))
+    levels = c("> 120% (High Income)", "< 80% (Low Income)", "80% to 100%", "100% to 120%"))))
 fmla_ols <- price_per_watt ~ PV_system_size_DC + has_battery + tpo_bin + income_band + post_nem3
 fmla_lpm <- high_cost_bin ~ PV_system_size_DC + has_battery + tpo_bin + income_band + post_nem3
 ols <- lm(fmla_ols, data = model_df)
@@ -106,14 +106,22 @@ corr_matrix <- arr(sapply(seq_len(nrow(corr)), function(i)
   arr(num(as.numeric(corr[i, corr_labels])))))
 corr_json <- obj(labels = arr(str(corr_labels)), matrix = corr_matrix)
 
+# Exact shares above each slider threshold, computed from raw rows so the
+# explorer matches the tables exactly (bin counting overstates the share at
+# $4.50/W because many installations sit exactly on the boundary).
+ths <- seq(3.5, 6.0, by = 0.05)
+share_exact <- function(x) round(100 * sapply(ths, function(t) mean(x > t)), 4)
+shares_all <- share_exact(df$price_per_watt)
+shares_band <- lapply(bands, function(b) share_exact(df$price_per_watt[df$income_band == b]))
+
 hist_json <- obj(
   binMin = "0.5", binWidth = "0.1",
-  all = obj(counts = arr(hist_all), median = num(median(df$price_per_watt)), n = num(nrow(df))),
+  all = obj(counts = arr(hist_all), median = num(median(df$price_per_watt)), n = num(nrow(df)), shares = arr(num(shares_all))),
   bands = obj(
-    `"< 80% (Low Income)"` = obj(counts = arr(hist_band[[1]]), median = num(band_median[1]), n = num(band_n[1])),
-    `"80% to 100%"` = obj(counts = arr(hist_band[[2]]), median = num(band_median[2]), n = num(band_n[2])),
-    `"100% to 120%"` = obj(counts = arr(hist_band[[3]]), median = num(band_median[3]), n = num(band_n[3])),
-    `"> 120% (High Income)"` = obj(counts = arr(hist_band[[4]]), median = num(band_median[4]), n = num(band_n[4]))
+    `"< 80% (Low Income)"` = obj(counts = arr(hist_band[[1]]), median = num(band_median[1]), n = num(band_n[1]), shares = arr(num(shares_band[[1]]))),
+    `"80% to 100%"` = obj(counts = arr(hist_band[[2]]), median = num(band_median[2]), n = num(band_n[2]), shares = arr(num(shares_band[[2]]))),
+    `"100% to 120%"` = obj(counts = arr(hist_band[[3]]), median = num(band_median[3]), n = num(band_n[3]), shares = arr(num(shares_band[[3]]))),
+    `"> 120% (High Income)"` = obj(counts = arr(hist_band[[4]]), median = num(band_median[4]), n = num(band_n[4]), shares = arr(num(shares_band[[4]])))
   ))
 # obj() quotes keys; strip the extra quotes around band keys
 hist_json <- gsub('""', '"', hist_json)
@@ -146,5 +154,6 @@ cat(sprintf("Histogram total (all bands): %s | q01 valid n: %s\n",
             format(sum(hist_all), big.mark = ","), format(q01$Valid_Price_per_Watt_N, big.mark = ",")))
 cat(sprintf("Overall median: page %.4f | q01 %.4f\n", median(df$price_per_watt), q01$Median_Price_per_Watt_USD_W))
 cat(sprintf("Low-income median: page %.3f | q07 4.500\n", band_median[1]))
+cat(sprintf("Exact share above $4.50/W: page %.2f%% | q01 43.47%%\n", shares_all[ths == 4.5]))
 cat(sprintf("OLS sample rows: %d | calibration bands: %d\n", nrow(ols_sample), nrow(calib)))
 cat(sprintf("Page file size: %.1f KB\n", file.info(page_path)$size / 1024))
