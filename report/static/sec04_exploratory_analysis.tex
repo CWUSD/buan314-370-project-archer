@@ -1,0 +1,134 @@
+\section{Exploratory Analysis}
+
+\subsection{Overall Unit-Price Distribution and the \$4.50/W Threshold}
+Across all 1,870,496 cleaned California residential installations from 2010 to 2025, installed price per watt follows a right-skewed distribution with a median of \$4.253/W (shown as \$4.25/W in Figure~\ref{fig:ppw_dist}), a mean of \$4.480/W, an interquartile range of \$1.664/W (25th percentile \$3.456/W to 75th percentile \$5.120/W), and a long upper tail extending to \$25.00/W. Exactly 43.47\% of systems (813,074 installations, or 43.5\% rounded) exceed the \$4.50/W high-cost threshold used by the program manager to flag overpriced quotes. Because extreme upper-tail quotes pull the arithmetic mean upward, the median and the share above \$4.50/W serve as the primary benchmarks for setting realistic financing caps.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig02_ppw_distribution.pdf}
+  \caption{Distribution of Installed Price per Watt (\$/W DC) Across California Residential PV Systems (2010--2025, $N = 1,870,496$)}
+  \label{fig:ppw_dist}
+\end{figure}
+
+\subsection{Annual Trends and the Post-NEM 3.0 Battery Inflection}
+As shown in Figure~\ref{fig:time_trend} (Panel A) and Table~\ref{tab:annual_trends}, median installed price per watt fell steadily from \$6.733/W in 2010 (\$6.74/W rounded in chart) to a low of \$3.997/W (\$4.00/W) in 2019 before rebounding to \$4.612/W (\$4.61/W) by 2025, crossing back above the \$4.50/W threshold. Panel B of Figure~\ref{fig:time_trend} reveals the structural driver behind this rebound following California's 2023 Net Energy Metering (NEM 3.0) transition: the share of installations paired with battery storage surged sixfold from 11.91\% (11.9\% rounded) in 2022 to 74.77\% (74.8\% rounded) in 2025, while third-party ownership also rebounded from 22.42\% in 2023 to 43.72\% in 2025. The post-2023 price increase therefore reflects a rapid shift in system configuration toward storage rather than an increase in standalone solar hardware costs.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig03_time_trend_nem3.pdf}
+  \caption{Annual Median Installed Price per Watt (\$/W DC) and Battery/TPO Adoption Shares (2010--2025)}
+  \label{fig:time_trend}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Selected Annual Benchmarks for Installed Price per Watt, TPO Share, and Battery Pairing (2010--2025)}
+  \label{tab:annual_trends}
+ \footnotesize
+  \begin{tabular}{c r r r r r}
+    \toprule
+    \textbf{Year} & \textbf{Installations ($N$)} & \textbf{Median (\$/W)} & \textbf{Mean (\$/W)} & \textbf{TPO Share} & \textbf{Battery Share} \\
+    \midrule
+2010 & 15,811 & \$6.733 & \$7.171 & 21.54\% & 0.00\% \\
+2013 & 39,840 & \$4.975 & \$5.015 & 64.82\% & 0.01\% \\
+2016 & 153,197 & \$4.396 & \$4.312 & 44.64\% & 0.07\% \\
+2019 & 143,847 & \$3.997 & \$4.070 & 33.75\% & 5.53\% \\
+2022 & 248,770 & \$4.203 & \$4.366 & 24.88\% & 11.91\% \\
+2023 & 265,136 & \$4.217 & \$4.466 & 22.42\% & 14.15\% \\
+2024 & 146,024 & \$4.530 & \$5.030 & 40.68\% & 57.92\% \\
+2025 & 130,038 & \$4.612 & \$5.044 & 43.72\% & 74.77\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{System Scale Economies and Battery Storage Premium}
+Figure~\ref{fig:scale_battery} and Table~\ref{tab:scale_subgroups} demonstrate two strong structural pricing patterns across capacity tiers and equipment configurations. First, unit price declines consistently with system size due to fixed-cost spreading: across all systems (Table~\ref{tab:scale_subgroups}), median price falls from \$4.500/W for arrays at or below 4 kW DC to \$3.613/W for arrays above 15 kW DC, cutting the high-cost share from 49.66\% to 26.86\%. Separated by storage configuration in Figure~\ref{fig:scale_battery}, solar-only median prices drop from \$4.41/W ($\le 4$ kW) to \$3.51/W ($>15$ kW), while battery-paired median prices drop from \$6.53/W to \$3.98/W across the same tiers. Second, adding battery storage imposes a substantial unit-price premium in every size tier (overall median \$5.167/W with battery vs.\ \$4.217/W solar-only, with 64.25\% of battery-paired systems exceeding \$4.50/W), keeping battery-paired medians above the \$4.50/W threshold for all tiers up to 10 kW DC (\$6.53/W for $\le 4$ kW, \$5.74/W for 4--6 kW, \$5.26/W for 6--8 kW, and \$4.73/W for 8--10 kW).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig04_scale_and_battery.pdf}
+  \caption{Median Installed Price per Watt (\$/W DC) and Interquartile Range by System Capacity Tier and Battery Pairing}
+  \label{fig:scale_battery}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Unit Price Benchmarks by PV Capacity Bracket, Ownership Model, and Battery Storage}
+  \label{tab:scale_subgroups}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r}
+    \toprule
+    \textbf{System Bracket / Subgroup} & \textbf{Installations ($N$)} & \textbf{Share} & \textbf{Median (\$/W)} & \textbf{Mean (\$/W)} & \textbf{Share $>\$4.50$/W} \\
+    \midrule
+1. <= 4 kW DC & 402,525 & 21.52\% & \$4.500 & \$4.831 & 49.66\% \\
+2. > 4 to 6 kW DC & 558,040 & 29.83\% & \$4.434 & \$4.631 & 47.80\% \\
+3. > 6 to 8 kW DC & 391,412 & 20.93\% & \$4.259 & \$4.442 & 43.25\% \\
+4. > 8 to 10 kW DC & 252,882 & 13.52\% & \$4.018 & \$4.198 & 36.98\% \\
+5. > 10 to 15 kW DC & 212,691 & 11.37\% & \$3.845 & \$4.005 & 32.62\% \\
+6. > 15 kW DC & 52,946 & 2.83\% & \$3.613 & \$3.761 & 26.86\% \\
+    \midrule
+Ownership: Host-Owned (TPO = 0) & 1,228,019 & 65.65\% & \$4.190 & \$4.467 & 38.29\% \\
+Ownership: Missing Ownership & 1,686 & 0.09\% & \$4.710 & \$5.004 & 54.86\% \\
+Ownership: Third-Party Owned (TPO = 1) & 640,791 & 34.26\% & \$4.590 & \$4.504 & 53.37\% \\
+Storage: Solar Only (0) & 1,572,034 & 84.04\% & \$4.217 & \$4.289 & 39.52\% \\
+Storage: With Battery (1) & 298,462 & 15.96\% & \$5.167 & \$5.488 & 64.25\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Census Tract Income Disparities and Ownership Structure}
+Across the full income-band summary in Table~\ref{tab:income_bands}, households in census tracts below 80\% of the county median income pay a higher overall median price (\$4.500/W) than those above 120\% (\$4.223/W), with 49.98\% exceeding \$4.50/W compared to 40.45\% in high-income tracts---a pattern that runs against the expectation that higher-income areas pay more. Figure~\ref{fig:income_tpo} breaks these bands down by ownership model and shows that third-party-owned systems cost more than host-owned systems in every income band: third-party medians sit above the \$4.50/W threshold across all four groups (\$4.64/W, \$4.66/W, \$4.64/W, and \$4.58/W from lowest to highest income), whereas host-owned medians fall from \$4.36/W in low-income tracts to \$4.09/W in high-income tracts. One number needs care: in the low-income band, the host-owned mean price (\$4.760/W) is higher than the third-party mean (\$4.594/W), even though the median shows third-party systems costing more (\$4.64/W vs.\ \$4.36/W). The reason is that the low-income host-owned group contains some very small systems, and small systems carry a high price per watt because fixed costs are spread over fewer watts. Those few expensive systems pull the mean up, while the median, which reflects the middle installation, is barely affected by extreme values. For comparing what a typical household pays, the median is the reliable measure, and by that measure low-income tracts and third-party-owned systems both pay more.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig05_income_tpo_gap.pdf}
+  \caption{Median Installed Price per Watt (\$/W DC) and IQR by Census Tract Relative Income Band and Ownership Model}
+  \label{fig:income_tpo}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Installed Price per Watt by Census Tract Relative Income Band}
+  \label{tab:income_bands}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r}
+    \toprule
+    \textbf{Census Tract Income Band} & \textbf{Installations ($N$)} & \textbf{Share} & \textbf{Median (\$/W)} & \textbf{Mean (\$/W)} & \textbf{Share $>\$4.50$/W} \\
+    \midrule
+< 80\% (Low Income) & 239,651 & 12.81\% & \$4.500 & \$4.691 & 49.98\% \\
+80\% to 100\% & 374,490 & 20.02\% & \$4.368 & \$4.579 & 46.23\% \\
+100\% to 120\% & 240,670 & 12.87\% & \$4.259 & \$4.516 & 43.83\% \\
+> 120\% (High Income) & 872,890 & 46.67\% & \$4.223 & \$4.369 & 40.45\% \\
+Missing Income & 142,795 & 7.63\% & \$4.250 & \$4.486 & 43.13\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Equity Trajectory and Multivariate Correlation Structure}
+As shown in Figure~\ref{fig:equity_traj} (Panel A), the share of installations in low-income census tracts has risen over time, from 7.27\% in 2010 to 14.21\% in 2025, with a peak of 15.41\% in 2024. Solar adoption is spreading wider and is no longer a project belonging only to wealthy neighborhoods. Even so, tracts above 120\% of the county median income still account for 46.67\% of all installations, close to half of the total, so the overall distribution remains tilted toward higher-income areas. Panel B further shows that after NEM 3.0 took effect in 2023, battery pairing surged across every income tier, with low-income battery adoption catching up to and slightly exceeding high-income adoption in 2024. Policy support has helped raise the low-income installation share, and without continued support that progress could slip backward. This is why the recommendation in this report holds the low-income tract share at or above its current 12.81\% level: the gains in this figure took more than a decade to build, and a funding rule that chases total capacity alone could undo them.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig06_equity_trajectory.pdf}
+  \caption{Annual Installation Share and Battery Storage Pairing Rate by Census Tract Income Band (2010--2025)}
+  \label{fig:equity_traj}
+\end{figure}
+
+Taken together, the pairwise correlations in Table~\ref{tab:corr_summary} point to the same drivers the earlier figures showed. Whether a system includes a battery has the strongest positive relationship with price per watt ($r = 0.24$, Spearman $\rho = 0.21$), and battery-paired systems cost more. Third-party ownership also moves positively with unit price ($r = 0.01$ on mean, $\rho = 0.08$ on rank order), and larger systems cost less per watt ($r = -0.15$, $\rho = -0.16$). No single factor dominates the price on its own: every correlation is modest, which means installation cost is shaped by battery pairing, system size, ownership, tract income, and installation era acting together. Judging a quote therefore requires weighing these factors jointly, which is what the models in Section 5 do by holding the other factors fixed.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pairwise Correlation Summary Between Installed Price per Watt (\$/W DC) and Key Predictors}
+  \label{tab:corr_summary}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c >{\raggedright\arraybackslash}p{6.2cm}}
+    \toprule
+    \textbf{Predictor Variable} & \textbf{Pearson $r$} & \textbf{Spearman $\rho$} & \textbf{Directional Relationship with Price per Watt} \\
+    \midrule
+    Battery Storage Pairing (\texttt{has\_battery}) & $+0.24$ & $+0.21$ & Strongest positive driver; storage adds substantial unit cost \\
+    PV System Size (\texttt{PV\_system\_size\_DC}) & $-0.15$ & $-0.16$ & Negative relationship; larger arrays spread fixed costs \\
+    Third-Party Ownership (\texttt{tpo\_bin}) & $+0.01$ & $+0.08$ & Modest mean shift, stronger upward rank-order shift \\
+    Relative Tract Income (\texttt{rel\_tract\_income}) & $-0.07$ & $-0.08$ & Negative relationship; lower-income tracts pay higher unit prices \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
