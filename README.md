@@ -19,7 +19,6 @@
 - **Research Proposal (Milestone 1):** [`documentation/proposal.md`](documentation/proposal.md)
 - **Static Report (Overleaf LaTeX & Compiled PDF):** [`report/static/`](report/static/) *(Overleaf source and compiled PDF)*
 - **Interactive Report (GitHub Pages):** `https://cwusd.github.io/buan314-370-project-archer/` *(source in [`docs/index.html`](docs/index.html))*
-- **Recorded Presentation:** [`presentation/`](presentation/) *(slide deck and video recording link)*
 
 ---
 
@@ -67,8 +66,7 @@ buan314-370-project-archer/
 |   |-- figures/                  # Publication-grade PNG/PDF figures (fig00, fig02-fig09)
 |   `-- palette.json              # Exported Okabe-Ito color palette for interactive HTML report
 |-- report/static/                # Overleaf LaTeX source and compiled static PDF report
-|-- docs/index.html               # Hand-crafted interactive HTML report (GitHub Pages)
-`-- presentation/                 # Presentation slide deck and recording link
+`-- docs/index.html               # Hand-crafted interactive HTML report (GitHub Pages)
 ```
 
 ---
