@@ -3,7 +3,7 @@
 **Author:** Cecilia Archer  
 **Course:** BUAN 314-370 (Business Analytics Project)  
 **Repository:** `https://github.com/CWUSD/buan314-370-project-archer`
-
+**AI Collaboration Postmortem:** [`documentation/postmortem.md`](documentation/postmortem.md) ([Evidence Tally](documentation/postmortem_evidence.md))
 ---
 
 ## 1. Business Problem Statements
