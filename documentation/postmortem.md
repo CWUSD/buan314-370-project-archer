@@ -50,4 +50,4 @@ I could now execute the data cleaning pipeline, validation assertions, and explo
 
 **6. In three sentences, what would you tell a student starting this project next term?**
 
-Use the AI assistant for coding and search speed, but keep every analytical decision—your topic funnel, cleaning bounds, and predictor set—strictly in your own hands. Always verify numbers against raw output CSVs rather than trusting prose that sounds logical, because plausible-looking errors easily survive first drafts and PDF compiles. Finally, inspect the live files in your GitHub repository at the very end, since packaging and version-control slips are where late errors hide[cite: 36, 37].
+Use the AI assistant for coding and search speed, but keep every analytical decision—your topic funnel, cleaning bounds, and predictor set—strictly in your own hands. Always verify numbers against raw output CSVs rather than trusting prose that sounds logical, because plausible-looking errors easily survive first drafts and PDF compiles. Finally, inspect the live files in your GitHub repository at the very end, since packaging and version-control slips are where late errors hide.
