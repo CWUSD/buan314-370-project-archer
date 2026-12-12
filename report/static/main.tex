@@ -1,0 +1,81 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+
+\definecolor{primaryblue}{HTML}{0072B2}
+\definecolor{accentorange}{HTML}{D55E00}
+\definecolor{slatetext}{HTML}{1F2937}
+\definecolor{mutedgray}{HTML}{4B5563}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primaryblue,
+  citecolor=primaryblue,
+  urlcolor=primaryblue,
+  pdftitle={California Residential Solar PV Installed Prices (2010-2025)},
+  pdfauthor={Cecilia Archer}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=primaryblue},
+  skip=6pt
+}
+
+\titleformat{\section}{\Large\bfseries\color{primaryblue}}{\thesection.}{0.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{slatetext}}{\thesubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{mutedgray}California Residential Solar PV Installed Prices (2010--2025)}
+\rhead{\small\color{mutedgray}BUAN 314--370 Decision Report}
+\cfoot{\small\color{mutedgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\input{sec00_title_and_exec}
+\clearpage
+\setcounter{page}{1}
+
+\input{sec01_business_problem}
+\input{sec02_data}
+\input{sec03_preparing_data}
+\input{sec04_exploratory_analysis}
+\input{sec05_predictive_models}
+\input{sec06_findings_recommendations}
+\input{sec07_limitations}
+\input{sec08_next_steps}
+
+\clearpage
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{app_a_codebook}
+\clearpage
+\input{app_b_wrangling_log}
+\clearpage
+\input{app_c_ai_statement}
+
+\end{document}

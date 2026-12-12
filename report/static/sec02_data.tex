@@ -1,0 +1,36 @@
+\section{Data}
+
+\subsection{Source, Provenance, and Coverage}
+All empirical records come from the Lawrence Berkeley National Laboratory (LBNL) \emph{Tracking the Sun} public dataset (July 28, 2026 release) \cite{barbose2026tts}, compiled by the U.S.\ Department of Energy's Electricity Markets and Policy Department from state agencies, electric utilities, and solar incentive administrators across the United States. Each row in the dataset represents \textbf{one grid-connected distributed solar PV installation}. The raw national release contains 3,995,665 installation records across 94 variables. After narrowing to California residential installations (\texttt{RES}, \texttt{RES\_SF}, and \texttt{RES\_MF}) interconnected between 2010 and 2025 and applying the quality rules detailed in Section 3, the analytical dataset comprises \textbf{1,870,496 residential PV installations} across 21 variables.
+
+\subsection{Key Analytical Variables}
+Table~\ref{tab:key_variables} summarizes the primary outcome variable (\texttt{price\_per\_watt}, \$/W DC) alongside the operational predictors and socioeconomic groupings used throughout the descriptive and predictive analyses.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of Primary Outcome and Key Predictor Variables ($N = 1,870,496$ Cleaned CA Residential Systems, 2010--2025)}
+  \label{tab:key_variables}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}p{3.4cm}}
+    \toprule
+    \textbf{Variable} & \textbf{Category / Metric} & \textbf{Valid $N$} & \textbf{Share} & \textbf{Distribution Summary} \\
+    \midrule
+    Installed Price per Watt (\$/W DC) & Primary Outcome ($Y$) & 1,870,496 & 100.00\% & Med: \$4.253 (IQR: \$1.664) \\
+    High-Cost Indicator ($>\$4.50$/W) & Binary Outcome ($Y_{\text{bin}} = 1$) & 813,074 & 43.47\% & Threshold: $>\$4.50$/W DC \\
+    \midrule
+PV System Size (kW DC) & Continuous Distribution & 1,870,496 & 100.00\% & Med: 5.94 (IQR: 4.10) \\
+Relative Tract-to-County Income Ratio & Continuous Distribution & 1,727,701 & 92.37\% & Med: 1.22 (IQR: 0.58) \\
+Third-Party Ownership (tpo\_bin) & Host-Owned (TPO = 0) & 1,228,019 & 65.65\% & Categorical indicator \\
+Third-Party Ownership (tpo\_bin) & Missing Ownership & 1,686 & 0.09\% & Categorical indicator \\
+Third-Party Ownership (tpo\_bin) & Third-Party Owned (TPO = 1) & 640,791 & 34.26\% & Categorical indicator \\
+Paired Battery Storage (has\_battery) & Solar Only (0) & 1,572,034 & 84.04\% & Categorical indicator \\
+Paired Battery Storage (has\_battery) & With Battery (1) & 298,462 & 15.96\% & Categorical indicator \\
+Household Income Group (income\_band) & < 80\% (Low Income) & 239,651 & 12.81\% & Categorical indicator \\
+Household Income Group (income\_band) & 80\% to 100\% & 374,490 & 20.02\% & Categorical indicator \\
+Household Income Group (income\_band) & 100\% to 120\% & 240,670 & 12.87\% & Categorical indicator \\
+Household Income Group (income\_band) & > 120\% (High Income) & 872,890 & 46.67\% & Categorical indicator \\
+Household Income Group (income\_band) & Missing Income & 142,795 & 7.63\% & Categorical indicator \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

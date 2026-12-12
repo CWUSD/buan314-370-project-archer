@@ -1,0 +1,15 @@
+\section{Data Wrangling and Verification Log}
+
+\subsection{Provenance and Checksum Verification}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Raw Dataset File:} \texttt{TTS\_LBNL\_public\_file\_28-Jul-2026\_all.csv} (2,423,981,133 bytes; MD5 checksum \texttt{3bedcb7b9cd2120c8656211906212055}).
+  \item \textbf{Raw Dimensions:} 3,995,665 parsed U.S.\ installation records across 94 columns (3,996,415 physical lines minus 750 embedded newlines).
+  \item \textbf{Final Cleaned Dataset:} \texttt{ca\_res\_solar\_2010\_2025\_clean.rds} (1,870,496 California residential rows $\times$ 21 columns).
+\end{itemize}
+
+\subsection{Diagnostic Evidence Supporting Rules 4A and 5A}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Missing Price Temporal Pattern (Rule 4A):} Within the 2010--2025 California residential cohort (2,156,081 rows), 219,459 rows had missing or sentinel \texttt{-1} prices, and over 75\% of those missing prices (163,816 rows) occurred during 2013--2015 (39.7\% missing in 2013, 75.3\% in 2014, and 41.0\% in 2015). From 2016 through 2025, price completeness remained between 94.8\% and 99.6\%.
+  \item \textbf{Residential Size and Unit-Price Boundary Audit (Rule 5A):} Among the 1,930,299 priced residential rows, 637 exceeded 100 kW DC, 57,312 had nominal placeholder unit prices below \$0.50/W, and 2,009 exceeded \$25.00/W. Applying Rule 5A retained 96.90\% of priced observations (1,870,496 rows).
+  \item \textbf{Automated Validation:} All 10 post-cleaning integrity assertions (row count reconciliation, date range 2010--2025, zero missingness in primary outcome and capacity, and exact binary coding) passed prior to exploratory analysis and modeling.
+\end{itemize}

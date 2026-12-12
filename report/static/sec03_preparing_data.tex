@@ -1,0 +1,33 @@
+\section{Preparing the Data}
+
+To ensure that unit-price benchmarks reflect authentic California residential installations rather than commercial arrays or utility filing placeholders, eight sequential cleaning rules (Rules 1A--8A) were applied prior to modeling. Table~\ref{tab:cleaning_audit} documents each cleaning step, its analytical rationale, and its exact effect on the row count.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Step-by-Step Data Preparation Audit and Row Count Reconciliation (Rules 1A--8A)}
+  \label{tab:cleaning_audit}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}X r r r}
+    \toprule
+    \textbf{Rule} & \textbf{Cleaning Action and Rationale} & \textbf{Rows Before} & \textbf{Dropped} & \textbf{Rows After} \\
+    \midrule
+    1A (a) & Restrict geography to California (\texttt{state == "CA"}) to match California utility and incentive policy scope & 3,995,665 & 1,737,943 & 2,257,722 \\
+    1A (b) & Restrict customer segment to residential (\texttt{RES}, \texttt{RES\_SF}, \texttt{RES\_MF}), excluding commercial and utility-scale projects & 2,257,722 & 48,758 & 2,208,964 \\
+    1A (c) & Restrict installation year to 2010--2025, removing pre-2010 legacy records with sparse reporting & 2,208,964 & 52,883 & 2,156,081 \\
+    2A & Drop 17+ hardware model/brand columns and convert sentinel \texttt{-1} codes to missing (\texttt{NA}) & 2,156,081 & 0 & 2,156,081 \\
+    3A & Deduplicate non-missing \texttt{data\_provider\_1 + system\_ID\_1} pairs while preserving rows with unrecorded IDs & 2,156,081 & 0 & 2,156,081 \\
+    4A & Drop rows with missing/non-positive price (\texttt{<= 0}), prices above \$500,000, or missing array size & 2,156,081 & 225,782 & 1,930,299 \\
+    5A & Enforce residential capacity bounds ($0 < \text{kW DC} \le 100$) and plausible unit cost ($\$0.50 \le \text{\$/W} \le \$25.00$) & 1,930,299 & 59,803 & 1,870,496 \\
+    6A--7A & Standardize \texttt{city} (Title Case), \texttt{state}/\texttt{segment} (UPPER), and 5-digit \texttt{zip\_code} & 1,870,496 & 0 & 1,870,496 \\
+    8A & Derive \texttt{price\_per\_watt}, \texttt{high\_cost\_bin}, \texttt{tpo\_bin}, \texttt{has\_battery}, \texttt{install\_year}, and \texttt{rel\_tract\_income} & 1,870,496 & 0 & 1,870,496 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Three cleaning decisions account for almost all row reductions after isolating the 2010--2025 California residential cohort (2,156,081 rows):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Missing Price Exclusion (Rule 4A, $-225,782$ rows):} Over 75\% of missing prices (163,816 rows) occurred during the 2013--2015 utility reporting transition (39.7\% missing in 2013, 75.3\% in 2014, and 41.0\% in 2015), whereas 2016--2025 maintained 94.8\%--99.6\% complete price reporting. Because price per watt is the primary outcome variable, missing prices were excluded rather than imputed, still leaving 24,669 valid priced installations in 2014 to preserve continuous annual trend tracking.
+  \item \textbf{Outlier and Placeholder Filtering (Rule 5A, $-59,803$ rows):} Among the 1,930,299 priced residential rows, 637 exceeded 100 kW DC (misclassified commercial/multifamily arrays), 57,312 carried nominal filing placeholders below \$0.50/W (such as \$1 or \$100 entries), and 2,009 exceeded \$25.00/W (decimal-shift data entry errors). Rule 5A retained 96.90\% of priced installations (1,870,496 rows), preventing extreme leverage points from distorting means and regression slopes.
+  \item \textbf{Preserving Partial Predictor Records (Rule 8A):} Rather than dropping rows missing optional neighborhood or ownership fields during cleaning, all 1,870,496 valid-price installations were retained for descriptive analysis; complete-case filtering for multivariate modeling (1,726,144 rows) is performed transparently in Section 5.
+\end{itemize}

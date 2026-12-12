@@ -1,0 +1,125 @@
+\section{Predictive Models}
+
+\subsection{Pre-Approval Predictors and Analytical Sample}
+To assist the program manager at the moment an application is submitted, both models use strictly pre-approval variables observable on the intake form: planned array capacity (\texttt{PV\_system\_size\_DC}, kW DC), battery storage pairing (\texttt{has\_battery}), third-party ownership (\texttt{tpo\_bin}), census tract relative income band (\texttt{income\_band}, with high income $>120\%$ as the reference category), and post-NEM 3.0 era (\texttt{post\_nem3}, 2023--2025 vs.\ 2010--2022). Restricting to rows with non-missing values across all predictors yields \textbf{1,726,144 complete residential installations}.
+
+\subsection{Model 1: OLS Regression for Expected Price per Watt (\$/W DC)}
+The continuous regression model estimates expected installed price per watt ($\widehat{\text{PPW}}$) via Ordinary Least Squares:
+\begin{align}
+  \widehat{\text{PPW}} &= 4.7696 - 0.0827(\text{Size}_{\text{kW}}) + 1.4312(\text{Battery}) - 0.0767(\text{TPO}) \nonumber \\
+  &\quad + 0.2423(\text{Inc}_{<80\%}) + 0.1469(\text{Inc}_{80\text{--}100\%}) + 0.0849(\text{Inc}_{100\text{--}120\%}) + 0.0033(\text{PostNEM3})
+\end{align}
+
+Table~\ref{tab:ols_estimates} reports the exact coefficient estimates, standard errors, $t$-statistics, and $p$-values. Holding all other factors fixed: each additional kilowatt reduces unit price by \$0.083/W; pairing a battery adds \$1.431/W; third-party ownership shifts mean price by $-\$0.077$/W; low-income tracts ($<80\%$) pay \$0.242/W more than high-income tracts ($>120\%$); and the post-NEM 3.0 indicator is \$0.003/W ($p = 0.2963$), confirming that post-2023 price increases are driven by battery adoption rather than an era-wide cost shift.
+
+\begin{table}[htbp]
+  \centering
+  \caption{OLS Regression Estimates for Installed Price per Watt (\$/W DC, $N = 1,726,144$, $R^2 = 0.1028$, $\text{RMSE} = \$1.704$/W)}
+  \label{tab:ols_estimates}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r}
+    \toprule
+    \textbf{Predictor Term} & \textbf{Estimate} & \textbf{Std.\ Error} & \textbf{$t$-Statistic} & \textbf{$p$-Value} \\
+    \midrule
+Intercept & 4.7696 & 0.0033 & 1455.35 & $< 0.0001$ \\
+PV system size (kW DC) & -0.0827 & 0.0004 & -235.97 & $< 0.0001$ \\
+With battery (1 = yes) & 1.4312 & 0.0040 & 356.16 & $< 0.0001$ \\
+Third-party owned (1 = yes) & -0.0767 & 0.0028 & -27.55 & $< 0.0001$ \\
+Income < 80\% (vs > 120\%) & 0.2423 & 0.0040 & 61.18 & $< 0.0001$ \\
+Income 80\% to 100\% (vs > 120\%) & 0.1469 & 0.0033 & 43.92 & $< 0.0001$ \\
+Income 100\% to 120\% (vs > 120\%) & 0.0849 & 0.0039 & 21.59 & $< 0.0001$ \\
+Post-NEM 3.0, 2023+ (1 = yes) & 0.0033 & 0.0031 & 1.04 & 0.2963 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+As illustrated in Figures~\ref{fig:ols_pred_actual} and~\ref{fig:ols_resid}, the OLS model's RMSE of \$1.704/W (\$1.70/W rounded) sets the practical limit of what the model can do in a quote review. An error of \$1.70/W on a 6 kW system amounts to roughly \$10,000 of total price, and the model explains only about 10\% of the variation in price per watt ($R^2 = 0.1028$, or 0.103 rounded). Most of what separates one quote from another, such as installer pricing, roof difficulty, and local labor cost, is not in these data. The model therefore cannot price a quote. What it can do is screen: a quote that sits far above the model's prediction for its configuration deserves a closer human look, while a quote near the prediction is consistent with what similar systems have cost.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig07_ols_predicted_vs_actual.pdf}
+  \caption{OLS Predicted vs.\ Actual Price per Watt (\$/W DC) on a 20,000-Row Diagnostic Sample}
+  \label{fig:ols_pred_actual}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig08_ols_residuals.pdf}
+  \caption{OLS Residuals (Actual Minus Predicted Price per Watt) Across Predicted Values}
+  \label{fig:ols_resid}
+\end{figure}
+
+\subsection{Model 2: Linear Probability Model (LPM) for High-Cost Classification ($>\$4.50$/W)}
+The classification model estimates the probability $\widehat{P}(\text{PPW} > \$4.50/\text{W})$ using the identical predictor set:
+\begin{align}
+  \widehat{P}(\text{High Cost}) &= 0.4482 - 0.0160(\text{Size}_{\text{kW}}) + 0.3235(\text{Battery}) + 0.1243(\text{TPO}) \nonumber \\
+  &\quad + 0.0669(\text{Inc}_{<80\%}) + 0.0403(\text{Inc}_{80\text{--}100\%}) + 0.0212(\text{Inc}_{100\text{--}120\%}) - 0.0560(\text{PostNEM3})
+\end{align}
+
+Table~\ref{tab:lpm_estimates} shows each slope's direct percentage-point effect on high-cost risk: battery pairing raises high-cost probability by 32.4 percentage points ($+0.3235$), third-party ownership raises it by 12.4 percentage points ($+0.1243$), low-income tract location adds 6.7 percentage points ($+0.0669$), and each additional kilowatt reduces risk by 1.6 percentage points ($-0.0160$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Linear Probability Model (LPM) Estimates for High-Cost Systems ($>\$4.50$/W, $N = 1,726,144$)}
+  \label{tab:lpm_estimates}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r}
+    \toprule
+    \textbf{Predictor Term} & \textbf{Estimate} & \textbf{Std.\ Error} & \textbf{$t$-Statistic} & \textbf{$p$-Value} \\
+    \midrule
+Intercept & 0.4482 & 0.0009 & 490.55 & $< 0.0001$ \\
+PV system size (kW DC) & -0.0160 & 0.0001 & -163.82 & $< 0.0001$ \\
+With battery (1 = yes) & 0.3235 & 0.0011 & 288.84 & $< 0.0001$ \\
+Third-party owned (1 = yes) & 0.1243 & 0.0008 & 160.11 & $< 0.0001$ \\
+Income < 80\% (vs > 120\%) & 0.0669 & 0.0011 & 60.64 & $< 0.0001$ \\
+Income 80\% to 100\% (vs > 120\%) & 0.0403 & 0.0009 & 43.21 & $< 0.0001$ \\
+Income 100\% to 120\% (vs > 120\%) & 0.0212 & 0.0011 & 19.36 & $< 0.0001$ \\
+Post-NEM 3.0, 2023+ (1 = yes) & -0.0560 & 0.0009 & -63.91 & $< 0.0001$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The classification model in Figure~\ref{fig:lpm_prob} works the same way as the regression screen. Using a 0.50 probability cutoff (Table~\ref{tab:lpm_confusion}), its overall accuracy of 63.3\% beats the 56.5\% baseline from always guessing the majority class (not high-cost), with only 0.17\% of predicted probabilities falling outside $[0, 1]$, but it is a sieve, not a verdict.
+
+\begin{table}[htbp]
+  \centering
+  \caption{LPM Classification Summary at the 0.50 Probability Cutoff ($N = 1,726,144$ Complete Rows)}
+  \label{tab:lpm_confusion}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r}
+    \toprule
+    \textbf{Actual Outcome Status} & \textbf{Predicted $\le 0.50$ (Standard)} & \textbf{Predicted $> 0.50$ (Flagged)} & \textbf{Row Total} \\
+    \midrule
+    Actual Not High-Cost ($\le \$4.50$/W) & 819,586 (True Neg.) & 156,084 (False Pos.) & 975,670 \\
+    Actual High-Cost ($> \$4.50$/W) & 477,427 (False Neg.) & 273,047 (True Pos.) & 750,474 \\
+    \midrule
+    \textbf{Column Total} & \textbf{1,297,013} & \textbf{429,131} & \textbf{1,726,144} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig09_lpm_probability_by_actual.pdf}
+  \caption{Distribution of LPM Predicted High-Cost Probabilities by Actual High-Cost Status}
+  \label{fig:lpm_prob}
+\end{figure}
+
+\subsection{Representative Policy Scenarios}
+Table~\ref{tab:scenarios} evaluates three policy-relevant 2025 household applications. The battery-plus-TPO case is the review priority. Battery pairing is the largest single driver in the model ($+\$1.43$/W, and $+32.4$ percentage points on the high-cost probability), and third-party ownership adds a further $+12.4$ percentage points. Stacked together, they move the same low-income 5 kW home from \$4.60/W and a 37.9\% high-cost probability to \$5.96/W and 82.7\%. Quotes combining a battery with third-party ownership are where high prices concentrate, so a program manager reviewing applications should look at those first and ask what the battery and the ownership structure add to justify the price. The third case shows the opposite end: a larger, solar-only, host-owned system stays well below the line at \$3.95/W and 23.2\%, because size spreads fixed costs and nothing in its configuration pushes the price up.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Predicted Unit Price and High-Cost Probability for Representative 2025 Applications}
+  \label{tab:scenarios}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r c}
+    \toprule
+    \textbf{Application Scenario} & \textbf{Predicted (\$/W)} & \textbf{Prob.\ ($>\$4.50$/W)} & \textbf{Outside Data Range?} \\
+    \midrule
+Low-income, 5 kW, solar-only, host-owned, 2025 & \$4.60/W & 37.9\% & No \\
+Low-income, 5 kW, with battery, third-party owned, 2025 & \$5.96/W & 82.7\% & No \\
+High-income, 10 kW, solar-only, host-owned, 2025 & \$3.95/W & 23.2\% & No \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

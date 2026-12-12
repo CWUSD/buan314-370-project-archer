@@ -1,32 +1,31 @@
-\begin{center}
-  {\Large\bfseries California Residential Solar PV Installed Prices (2010--2025):\\
-  Empirical Pricing Benchmarks, Equity Trends, and Quote Screening Models\par}
-  \vspace{1.0em}
-  {\normalsize Cecilia Archer\par}
-  \vspace{0.25em}
-  {\small\itshape Knauss School of Business, University of San Diego\\
-  BUAN 314--370: Business Analytics Project\\
-  December 9, 2026\par}
-  \vspace{0.4em}
-  {\footnotesize
-    Code Repository: \url{https://github.com/CWUSD/buan314-370-project-archer}\\
-    Interactive Report: \url{https://cwusd.github.io/buan314-370-project-archer/}
-  \par}
-\end{center}
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  {\small\bfseries\color{accentorange} CALIFORNIA RESIDENTIAL SOLAR FINANCING \& BENCHMARKING BRIEF \par}
+  \vspace{0.5cm}
+  {\Huge\bfseries\color{primaryblue} California Residential Solar PV Installed Prices (2010--2025)\par}
+  \vspace{0.35cm}
+  {\Large\color{slatetext} Empirical Pricing Benchmarks, Equity Trends, and Quote Screening Models for Residential Program Management\par}
+  \vspace{1.2cm}
+  \rule{\textwidth}{1.2pt}\\[0.5cm]
+  \begin{tabular}{rl}
+    \textbf{Author:} & Cecilia Archer \\
+    \textbf{Course:} & BUAN 314--370: Business Analytics Project \\
+    \textbf{Date:} & December 9, 2026 \\
+    \textbf{Code Repository:} & \url{https://github.com/CWUSD/buan314-370-project-archer} \\
+    \textbf{Interactive Report:} & \url{https://cwusd.github.io/buan314-370-project-archer/} \\
+    \textbf{Recorded Presentation:} & \url{https://github.com/CWUSD/buan314-370-project-archer/tree/main/presentation} \\
+  \end{tabular}\\[0.5cm]
+  \rule{\textwidth}{1.2pt}
+  \vfill
+  \begin{minipage}{0.95\textwidth}
+    \small
+    \textbf{\color{primaryblue}Executive Summary}\\[4pt]
+    This report studies what California households pay for rooftop solar and who pays the most, using 1,870,496 residential installations from 2010 to 2025 in the Tracking the Sun data. The overall median price is \$4.253/W, and 43.47\% of installations sit above the \$4.50/W high-cost line used in this report.
 
-\vspace{0.8em}
-\noindent\rule{\textwidth}{0.5pt}
-\begin{center}
-  \textbf{\small Abstract / Executive Summary}
-\end{center}
-\vspace{-0.4em}
-\begin{quote}
-  \small\setlength{\parskip}{0.45em}
-  This report studies what California households pay for rooftop solar and who pays the most, using 1,870,496 residential installations from 2010 to 2025 in the Tracking the Sun data. The overall median price is \$4.253/W, and 43.47\% of installations sit above the \$4.50/W high-cost line used in this report.
+    Three findings stand out. First, low-income census tracts pay the highest prices (overall band median \$4.500/W against \$4.223/W in high-income tracts), and the gap remains after other factors are held fixed. Second, battery pairing is the largest single price driver, adding \$1.43/W; the price rebound after NEM 3.0 mainly reflects households adding batteries, not solar itself becoming more expensive. Third, third-party ownership barely moves the average price but raises the probability of a high-cost quote by 12.4 percentage points.
 
-  Three findings stand out. First, low-income census tracts pay the highest prices (overall band median \$4.500/W against \$4.223/W in high-income tracts), and the gap remains after other factors are held fixed. Second, battery pairing is the largest single price driver, adding \$1.43/W; the price rebound after NEM 3.0 mainly reflects households adding batteries, not solar itself becoming more expensive. Third, third-party ownership barely moves the average price but raises the probability of a high-cost quote by 12.4 percentage points.
-
-  Two models, an OLS regression and a linear probability model, screen quotes rather than price them: with an RMSE of \$1.70/W they flag configurations that look out of line, especially battery-paired, third-party-owned systems. The report recommends reviewing those quotes first, setting price caps by configuration instead of one line for all systems, and holding the low-income tract share of funded installations at or above its current 12.81\% so that budget efficiency does not undo a decade of equity gains.
-\end{quote}
-\noindent\rule{\textwidth}{0.5pt}
-\vspace{0.8em}
+    Two models, an OLS regression and a linear probability model, screen quotes rather than price them: with an RMSE of \$1.70/W they flag configurations that look out of line, especially battery-paired, third-party-owned systems. The report recommends reviewing those quotes first, setting price caps by configuration instead of one line for all systems, and holding the low-income tract share of funded installations at or above its current 12.81\% so that budget efficiency does not undo a decade of equity gains.
+  \end{minipage}
+  \vspace{0.6cm}
+\end{titlepage}

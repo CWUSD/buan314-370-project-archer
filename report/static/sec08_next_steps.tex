@@ -1,0 +1,18 @@
+\section{Next Steps}
+
+\subsection{Predictive Modeling Improvements for BUAN 381}
+On the predictive side, three extensions should be implemented in BUAN 381 before deploying the quote screen operationally:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Temporal out-of-sample validation:} Use a time-based hold-out split---fitting the models on installations through 2023 and testing predictive accuracy on 2024 and 2025 applications---to measure true forward-looking screening performance.
+  \item \textbf{Richer operational predictors:} Incorporate installer identity, module and inverter equipment tiers, battery storage capacity (kWh), and roof or permitting characteristics to reduce the \$1.70/W residual spread.
+  \item \textbf{Logistic regression for classification:} Replace the linear probability model with logistic regression so predicted high-cost probabilities are strictly bounded inside $[0, 1]$ without requiring post-hoc clipping.
+\end{itemize}
+
+\subsection{Prescriptive Budget Allocation Formulation}
+On the prescriptive side, the program manager should formulate an integer or linear optimization model to allocate a fixed annual financing and subsidy budget across incoming residential applications:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Decision:} Which submitted residential solar applications $i \in \{1, \dots, M\}$ to approve for program financing or subsidy support ($x_i \in \{0, 1\}$).
+  \item \textbf{Objective:} Maximize total supported photovoltaic capacity, $\sum_{i=1}^{M} \text{Capacity}_i \cdot x_i$ (kW DC).
+  \item \textbf{Constraints:} (1) Total subsidy/financing outlay cannot exceed the fixed annual program budget $B$; (2) the share of funded installations exceeding \$4.50/W must remain strictly below 15\%; and (3) the share of funded installations located in low-income census tracts ($<80\%$ of county median income) must remain at or above 12.81\%.
+  \item \textbf{Required Additional Data:} Executing this prescriptive allocation requires the exact annual budget ceiling ($B$), the live application pipeline queue, and contract-level quote and subsidy schedules per applicant.
+\end{itemize}

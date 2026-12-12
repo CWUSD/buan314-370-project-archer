@@ -1,0 +1,37 @@
+\section{Data Codebook}
+Table~\ref{tab:codebook} documents all 21 variables retained in the cleaned analytical dataset (\texttt{ca\_res\_solar\_2010\_2025\_clean.rds}, 1,870,496 rows $\times$ 21 columns).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Variable Dictionary for Cleaned California Residential PV Dataset (2010--2025)}
+  \label{tab:codebook}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.9cm} l l r >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Variable} & \textbf{Role} & \textbf{Unit} & \textbf{Missing} & \textbf{Definition and Empirical Range} \\
+    \midrule
+\texttt{data\_provider\_1} & Identifier & Text & 0.00\% & Reporting utility or state incentive program administrator \\
+\texttt{system\_ID\_1} & Identifier & Text & 0.00\% & Unique installation ID assigned by primary data provider \\
+\texttt{installation\_date} & Time & YYYY-MM-DD & 0.00\% & System interconnection or installation completion date \\
+\texttt{install\_year} & Time / Feature & Integer & 0.00\% & Derived 4-digit installation year (2010--2025) \\
+\texttt{state} & Geography & Text & 0.00\% & State code filtered strictly to California (CA) \\
+\texttt{city} & Geography & Text & 0.00\% & Standardized municipality name in Title Case \\
+\texttt{zip\_code} & Geography & 5-Digit Text & 0.03\% & 5-digit California ZIP code preserving leading zeros \\
+\texttt{customer\_segment} & Cohort & Code & 0.00\% & Residential segment: RES, RES\_SF, or RES\_MF \\
+\texttt{PV\_system\_size\_DC} & Predictor ($X$) & kW DC & 0.00\% & Total DC nameplate array capacity, bounded (0, 100] kW \\
+\texttt{total\_installed\_price} & Raw Outcome & USD (\$) & 0.00\% & Pre-incentive total installed price, bounded (0, \$500,000] \\
+\texttt{rebate\_or\_grant} & Control & USD (\$) & 0.19\% & Direct cash rebate or grant received (NA if unreported) \\
+\texttt{third\_party\_owned} & Raw Ownership & 0 / 1 / NA & 0.09\% & LBNL third-party ownership indicator (lease/PPA = 1) \\
+\texttt{battery\_rated\_capacity\_kW} & Storage Spec & kW & 84.04\% & Rated continuous power of paired battery (NA if none) \\
+\texttt{battery\_rated\_capacity\_kWh} & Storage Spec & kWh & 90.01\% & Rated energy storage capacity of paired battery (NA if none) \\
+\texttt{med\_inc\_HH\_tract} & Socioeconomic & USD (\$k) & 7.63\% & Census tract median household income matched by LBNL \\
+\texttt{med\_inc\_HH\_county} & Socioeconomic & USD (\$k) & 6.78\% & County median household income matched by LBNL \\
+\texttt{price\_per\_watt} & Outcome ($Y$) & \$/W DC & 0.00\% & Total price divided by (kW DC $\times$ 1,000), bounded [\$0.50, \$25.00] \\
+\texttt{high\_cost\_bin} & Outcome ($Y_{\text{bin}}$) & 0 / 1 & 0.00\% & Binary high-cost flag: 1 if price\_per\_watt $>$ \$4.50/W, else 0 \\
+\texttt{tpo\_bin} & Predictor ($X$) & 0 / 1 & 0.09\% & Derived binary third-party ownership indicator (1 = TPO, 0 = host) \\
+\texttt{has\_battery} & Predictor ($X$) & 0 / 1 & 0.00\% & Derived storage flag: 1 if rated battery kWh $>$ 0 or kW $>$ 0 \\
+\texttt{rel\_tract\_income} & Predictor ($X$) & Ratio & 7.63\% & Relative neighborhood income: tract median / county median \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
