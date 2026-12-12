@@ -39,14 +39,14 @@
 
 ---
 
-## 5. How to Reproduce Everything (5 Steps)
+## 5. How to Reproduce Everything (4 Steps)
 
 1. Clone this repository (`git clone https://github.com/CWUSD/buan314-370-project-archer.git`) and open the project folder in RStudio.
 2. Download `TTS_LBNL_public_file_28-Jul-2026_all.csv` from `https://emp.lbl.gov/tracking-the-sun` into `data/raw/`.
 3. Install the required R packages by running `install.packages(c("data.table", "ggplot2", "lubridate", "scales", "tidyverse"))` in the RStudio Console.
 4. Restart R (`Session` -> `Restart R`) and run `source("scripts/00_run_all.R")` to execute all numbered scripts in order.
 
-**Expected Run Time:** ~4.7 minutes (281.3 seconds verified from a clean R session on Windows 11).
+**Expected Run Time:** ~5.4 minutes (323.2 seconds verified in the fresh-copy test).
 
 ---
 
@@ -60,7 +60,7 @@ buan314-370-project-archer/
 |   |-- raw/                      # Raw LBNL Tracking the Sun CSV (excluded from Git via .gitignore)
 |   `-- processed/                # Cleaned CA residential dataset (.rds and .csv)
 |-- documentation/                # Proposal, provenance, audit, wrangling log, codebook, model results, software versions
-|-- scripts/                      # Numbered R scripts (01-08), theme helper, and master script (00_run_all.R)
+|-- scripts/                      # Numbered R scripts (01-09), theme helper, and master script (00_run_all.R)
 |-- output/
 |   |-- tables/                   # Descriptive summary tables (q01-q14) and regression/LPM tables (m01-m03)
 |   |-- figures/                  # Publication-grade PNG/PDF figures (fig00, fig02-fig09)
@@ -75,7 +75,7 @@ buan314-370-project-archer/
 
 | Order | Script | Purpose | Reads | Writes | Packages |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| 0 | `scripts/00_run_all.R` | Master pipeline running scripts `01` through `08` in isolated clean environments with timing and artifact verification | `scripts/01`through `scripts/08` | Console timing report and full artifact verification | Base R |
+| 0 | `scripts/00_run_all.R` | Master pipeline running scripts `01` through `09` in isolated clean environments with timing and artifact verification | `scripts/01` through `scripts/09` | Console timing report and full artifact verification | Base R |
 | setup | `scripts/00_setup_workspace.R` | One-time workspace scaffolding: creates folders and starter documents. Not part of reproduction | None | `.gitignore`, `CLAUDE.md`, documentation templates | Base R |
 | 1 | `scripts/01_collect_and_provenance.R` | Verify raw file integrity, record line/record counts and MD5 checksum | `data/raw/TTS_LBNL_public_file_28-Jul-2026_all.csv` | `documentation/data_provenance.md` | `tidyverse` |
 | 2 | `scripts/02_audit_raw_data.R` | Read-only quality audit of raw dataset prior to filtering or cleaning | `data/raw/TTS_LBNL_public_file_28-Jul-2026_all.csv` | `documentation/data_audit.md` | `tidyverse`, `lubridate` |
@@ -87,6 +87,7 @@ buan314-370-project-archer/
 | Helper | `scripts/07_theme_and_palette.R` | Define Okabe-Ito colorblind-safe palette, `theme_solar()`, and 300-dpi figure export helper | None (sourced by `07` and `08`) | `output/palette.json`, `output/figures/fig00_palette_sample.png` | `ggplot2`, `scales` |
 | 8 | `scripts/07_eda_charts.R` | Generate publication-grade EDA story figures (`fig02` through `fig06`) | `data/processed/ca_res_solar_2010_2025_clean.rds`, `scripts/07_theme_and_palette.R` | `output/figures/fig02_*.png` through `fig06_*.png` (and `.pdf`) | `tidyverse`, `scales` |
 | 9 | `scripts/08_models.R` | Fit OLS (`price_per_watt`) and LPM (`high_cost_bin`) models, compute diagnostics, scenario predictions, and model report | `data/processed/ca_res_solar_2010_2025_clean.rds`, `scripts/07_theme_and_palette.R` | `output/tables/m01-m03.csv`, `output/figures/fig07-fig09.png`, `documentation/model_results.md` | `tidyverse` |
+| 10 | `scripts/09_export_page_data.R` | Export the data the interactive page needs (histogram bins, model sample, calibration bands, table views) into the marked data block in `docs/index.html` and verify totals against q01 and q07 | `data/processed/ca_res_solar_2010_2025_clean.rds`, `output/tables/` | `docs/index.html` data block | `tidyverse` |
 
 ---
 
