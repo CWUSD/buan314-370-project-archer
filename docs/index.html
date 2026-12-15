@@ -64,7 +64,7 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.2rem 0 2.4re
 <p>A residential solar financing program manager decides which household solar applications to support, what price benchmarks to apply, and which quotes to send back for review. Households do not all pay the same price for the same watt of rooftop solar. This report answers three questions for that manager.</p>
 <p><b>Descriptive.</b> How did installed price per watt ($/W DC) and installed capacity change across California residential PV systems from 2010 to 2025, compared across ownership model (host owned vs third party owned), battery storage pairing, and census tract relative income group, to set realistic financing caps and consumer price benchmarks?</p>
 <p><b>Predictive.</b> At application time, before final construction cost is known, estimate (1) the expected installed price per watt and (2) whether the installation will be high cost, defined as price per watt above $4.50/W, so overpriced quotes can be flagged for preapproval review.</p>
-<p><b>Prescriptive.</b> Allocate a fixed annual budget to maximize total supported capacity (kW DC), keeping funded installations above $4.50/W below 15% and the low-income-tract share at or above its current 12.81%.</p>
+<p><b>Prescriptive.</b> Allocate a fixed annual budget to maximize total supported capacity (kW DC), keeping funded installations above each configuration-specific price cap below 15% within its tier and the low-income-tract share at or above its 2025 level of 14.21%.</p>
 </section>
 
 <section id="data">
@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.2rem 0 2.4re
 </figure>
 
 <h3>Low-income access grew, but high-income tracts still dominate</h3>
-<p>The low-income tract share of installations rose from 7.27% in 2010 to 14.21% in 2025, peaking at 15.41% in 2024. Solar adoption is spreading wider and is no longer a project belonging only to wealthy neighborhoods. Even so, tracts above 120% of county median income still account for 46.67% of all installations, close to half. Policy support helped raise the low-income share, and without continued support that progress could slip backward, which is why this report holds the low-income share at or above its current 12.81% level.</p>
+<p>The low-income tract share of installations rose from 7.27% in 2010 to 14.21% in 2025, peaking at 15.41% in 2024. Solar adoption is spreading wider and is no longer a project belonging only to wealthy neighborhoods. Even so, tracts above 120% of county median income still account for 46.67% of all installations, close to half. Policy support helped raise the low-income share, and without continued support that progress could slip backward, which is why this report holds the low-income share at or above its 2025 level of 14.21%, rather than the lower 2010 to 2025 historical average of 12.81%.</p>
 <figure>
   <p class="figtitle">Low-income-tract share rose from 7.27% in 2010 to 15.41% in 2024</p>
   <p class="figsub">Step through the years; both panels move together.</p>
@@ -194,7 +194,7 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.2rem 0 2.4re
 
 <section id="limits">
 <h2>Limitations and next steps</h2>
-<p>Limits: the data cover reported installations only; missing prices concentrate in 2013 to 2015 (2014 is 75.3% missing); income is tract-level and binned, so findings describe places, not individual families; the regressions show association, not causation; and both models were fitted and evaluated on the same 1,726,144 rows, so their fit is optimistic for new applications. Next steps: a time-based hold-out test (fit through 2023, test on 2024 and 2025), richer predictors such as installer and equipment, and a logistic model for the classification. The prescriptive problem is to allocate a fixed budget to maximize supported kilowatts, subject to funded installations above $4.50/W staying below 15% and the low-income tract share staying at or above 12.81%; it needs the budget size, the application pipeline, and quote-level prices.</p>
+<p>Limits: the data cover reported installations only; missing prices concentrate in 2013 to 2015 (2014 is 75.3% missing); income is tract-level and binned, so findings describe places, not individual families; the regressions show association, not causation; and both models were fitted and evaluated on the same 1,726,144 rows, so their fit is optimistic for new applications. Next steps: a time-based hold-out test (fit through 2023, test on 2024 and 2025), richer predictors such as installer and equipment, and a logistic model for the classification. The prescriptive problem is to allocate a fixed budget to maximize supported kilowatts, subject to funded installations above each configuration-specific price cap staying below 15% within its tier and the low-income tract share staying at or above its 2025 level of 14.21%; it needs the budget size, the application pipeline, and quote-level prices.</p>
 </section>
 
 <section id="ai">
