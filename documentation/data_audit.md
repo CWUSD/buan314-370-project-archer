@@ -118,7 +118,7 @@
 | -1 | -1 | 2011-07-28 | 13.80 | 85786.53 |
 | -1 | -1 | 2011-08-18 |  7.60 | 42209.73 |
 
-### Problem 2: Missing (`0` rows) or Implausible `total_installed_price` (<= 0 or > $500,000: `219,459` rows)
+### Problem 2: Missing (`0` rows) or Implausible `total_installed_price` (<= 0 or > $500,000: `209,413` rows)
 | system_ID_1 | installation_date | PV_system_size_DC | total_installed_price | third_party_owned |
 | --- | --- | --- | --- | --- |
 | LADWP-00001-Legacy | 2007-07-12 | 4.80 | -1 | 0 |

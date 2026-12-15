@@ -9,7 +9,7 @@
 
 \subsection{Diagnostic Evidence Supporting Rules 4A and 5A}
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Missing Price Temporal Pattern (Rule 4A):} Within the 2010--2025 California residential cohort (2,156,081 rows), 219,459 rows had missing or sentinel \texttt{-1} prices, and over 75\% of those missing prices (163,816 rows) occurred during 2013--2015 (39.7\% missing in 2013, 75.3\% in 2014, and 41.0\% in 2015). From 2016 through 2025, price completeness remained between 94.8\% and 99.6\%.
+  \item \textbf{Missing Price Temporal Pattern (Rule 4A):} Within the 2010--2025 California residential cohort (2,156,081 rows), 209,413 rows had missing or non-positive prices, and 78.2\% of those missing prices (163,816 rows) occurred during 2013--2015 (39.7\% missing in 2013, 75.3\% in 2014, and 41.0\% in 2015). From 2016 through 2025, price completeness remained between 94.8\% and 99.6\%.
   \item \textbf{Residential Size and Unit-Price Boundary Audit (Rule 5A):} Among the 1,930,299 priced residential rows, 637 exceeded 100 kW DC, 57,312 had nominal placeholder unit prices below \$0.50/W, and 2,009 exceeded \$25.00/W. Applying Rule 5A retained 96.90\% of priced observations (1,870,496 rows).
   \item \textbf{Automated Validation:} All 10 post-cleaning integrity assertions (row count reconciliation, date range 2010--2025, zero missingness in primary outcome and capacity, and exact binary coding) passed prior to exploratory analysis and modeling.
 \end{itemize}

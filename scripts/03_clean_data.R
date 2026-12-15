@@ -309,7 +309,7 @@ wrangling_md <- c(
   "## 2. Empirical Justifications & Diagnostic Verification Evidence",
   "",
   "### A. Missing Price Distribution Across Years (Rule 2A & Rule 4A Justification)",
-  "- In the 2010–2025 California residential cohort (`2,156,081` rows), `219,459` total CA residential records had missing or non-positive `total_installed_price` (encoded as sentinel `-1`).",
+  "- In the 2010–2025 California residential cohort (`2,156,081` rows), `209,413` total CA residential records had missing or non-positive `total_installed_price` (encoded as sentinel `-1`).",
   "- Diagnostic year-by-year breakdown confirmed that missing prices were **not** missing completely at random: over **75%** (`163,816` rows) occurred during the **2013–2015** utility reporting transition (`39.7%` missing in 2013, `75.3%` in 2014, `41.0%` in 2015), whereas **2016–2025** maintained **94.8%–99.6%** complete price reporting.",
   "- Even in 2014 (peak missingness), `24,699` complete priced installations remain, ensuring uninterrupted multi-year trend identification without imputing the dependent variable.",
   "",
